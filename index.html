@@ -473,7 +473,7 @@
     <div class="field"><label data-i18n="login_user">اسم المستخدم</label><input id="lg-user" autocomplete="username" data-i18n-ph="login_user"></div>
     <div class="field"><label data-i18n="login_pass">كلمة المرور</label><input id="lg-pass" type="password" autocomplete="current-password" data-i18n-ph="login_pass"></div>
     <button class="btn full" data-i18n="login_btn" onclick="App.login()">تسجيل الدخول</button>
-    <div class="login-err" id="lg-err"></div>
+    <div class="login-err" id="lg-err" role="alert" aria-live="assertive"></div>
   </div>
 </div>
 
@@ -497,7 +497,7 @@
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal" tabindex="-1"></div></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* © Hasan Alagoul - حسن العاقول — فكرة وإعداد وتطوير نظام إدارة مخزون المحاليل الطبية (بنك الدم المركزي بالدمام). جميع الحقوق محفوظة. */
@@ -533,6 +533,7 @@ ar:{
  u_added:"تمت إضافة المستخدم ✓", u_exists:"اسم المستخدم موجود مسبقاً", u_need:"أكمل الحقول المطلوبة",
  u_role_changed:"تم تغيير الصلاحية ✓", u_deleted:"تم حذف المستخدم", u_pass_changed:"تم تغيير كلمة المرور ✓",
  u_not_authorized:"هذه الصفحة للمدير العام فقط", u_no_self_delete:"لا يمكنك حذف حسابك الحالي",
+ u_th_status:"الحالة", u_active:"نشط", u_disabled:"معطّل", u_disable:"تعطيل الحساب", u_enable:"تفعيل الحساب", u_disable_q:"تعطيل حساب «{u}»؟ لن يتمكن من تسجيل الدخول حتى يُعاد تفعيله.", u_disabled_ok:"تم تعطيل الحساب ✓", u_enabled_ok:"تم تفعيل الحساب ✓", u_no_self_disable:"لا يمكنك تعطيل حسابك الحالي", login_disabled:"هذا الحساب معطّل — تواصل مع المدير العام",
  u_perms:"الصفحات المتاحة لهذا الحساب", u_perms_need:"اختر صفحة واحدة على الأقل", u_edit_perms:"تعديل الصفحات المتاحة",
  u_perms_for:"الصفحات المتاحة لـ: {u}", u_perms_saved:"تم حفظ الصلاحيات ✓", perms_all:"كل الصفحات", perms_none:"لا توجد صفحات متاحة",
  u_new_pass:"كلمة المرور الجديدة", u_reset_for:"تغيير كلمة مرور: {u}", u_del_q:"حذف المستخدم \"{u}\"؟",
@@ -646,7 +647,7 @@ ar:{
  set_sync:"المزامنة السحابية (اختياري)", set_sync_hint:"للعمل بين عدة أجهزة",
  sync_desc:"يعمل النظام بالكامل دون إنترنت ويحفظ البيانات على هذا الجهاز. لمزامنة بيانات الفريق بين الأجهزة يمكن ربطه لاحقاً بخدمة مجانية مثل <b>Firebase Firestore</b> أو <b>JSONBin.io</b>.",
  sync_title2:"المزامنة بين الأجهزة", sync_status_lbl:"الحالة:",
- sync_off:"غير مفعّلة", sync_connecting:"جارٍ الاتصال…", sync_live:"متصل ومتزامن", sync_error:"تعذّر الاتصال", sync_offline:"غير متصل — محلي فقط",
+ sync_off:"غير مفعّلة", sync_connecting:"جارٍ الاتصال…", sync_live:"متصل ومتزامن", sync_error:"تعذّر الاتصال", sync_offline:"غير متصل — محلي فقط", sync_too_big:"⚠️ حجم قاعدة البيانات اقترب من حد المزامنة (1MB) — صدّر نسخة احتياطية وراجع الأرشفة", sync_push_fail:"تعذّر رفع التغييرات للسحابة — محفوظة محلياً وستُعاد المحاولة تلقائياً", sync_new_data:"وصلت تحديثات من جهاز آخر — ستظهر بعد إنهاء النموذج الحالي", sync_merged:"تم دمج تغييراتك مع تغييرات جهاز آخر ✓", err_past_exp:"لا يمكن استلام تشغيلة منتهية الصلاحية", dis_expired_excluded:"⛔ يوجد {q} من تشغيلات منتهية الصلاحية ({lots}) — مستبعدة من الصرف تلقائياً، أتلفها من «المخزون».", imp_skipped:"تم تجاهل {n} صف:", imp_r_missing:"حقول ناقصة", imp_r_date:"تاريخ غير صالح (المقبول: YYYY-MM-DD أو DD/MM/YYYY)", imp_r_expired:"منتهي الصلاحية", imp_r_qty:"كمية غير صالحة", imp_row:"صف {n}", imp_dup_q:"هذا الملف استُورد مسبقاً بتاريخ {d}. استيراده مرة أخرى سيضاعف الكميات. هل تريد المتابعة؟", audit_h:"سجل التدقيق (آخر 200 حدث)", audit_empty:"لا توجد أحداث بعد", th_time:"الوقت", th_action:"الإجراء", th_detail:"التفاصيل", aud_login:"تسجيل دخول", aud_user_add:"إضافة مستخدم", aud_user_role:"تغيير دور", aud_user_perms:"تعديل صلاحيات", aud_user_pass:"تغيير كلمة مرور", aud_user_rename:"إعادة تسمية مستخدم", aud_user_del:"حذف مستخدم", aud_user_disable:"تعطيل مستخدم", aud_user_enable:"تفعيل مستخدم", aud_settings:"تعديل الإعدادات", aud_restore:"استعادة نسخة احتياطية", aud_wipe:"مسح كل البيانات", aud_zero:"تصفير المخزون", aud_reseed:"تحميل بيانات تجريبية", aud_item_del:"حذف صنف", aud_lot_del:"حذف تشغيلة", lst_disposed_lock:"التشغيلة مُتلَفة ولا يمكن تعديلها",
  sync_workspace:"معرّف المساحة المشتركة (Workspace)", sync_workspace_ph:"مثال: bloodbank-dammam",
  sync_config:"إعداد Firebase (firebaseConfig)", sync_config_ph:"الصق كائن firebaseConfig كاملاً { apiKey:..., projectId:... }",
  sync_connect:"🔗 ربط ومزامنة", sync_disconnect:"فصل المزامنة",
@@ -656,7 +657,7 @@ ar:{
  set_data:"بيانات تجريبية وتفريغ النظام", btn_reseed:"🧪 إعادة تحميل بيانات العينة", btn_wipe:"🗑 تفريغ كل البيانات",
  btn_zero_stock:"🔄 تصفير المخزون (الاحتفاظ بالأصناف)", btn_zero_confirm:"تصفير المخزون", ok_zeroed:"تم تصفير المخزون — أصبحت كل الكميات صفراً، والأصناف والقوائم محفوظة ✓", zero_q:"سيتم تصفير كل الكميات والتشغيلات والحركات، مع الاحتفاظ بقائمة الأصناف والقوائم المعتمدة. تُنزَّل نسخة احتياطية تلقائياً أولاً. هل تريد المتابعة؟",
  data_note:"عند بدء الاستخدام الفعلي، فرّغ بيانات العينة وأدخل بياناتك الحقيقية.",
- version_line:"الإصدار 1.1 · ملف واحد دون الاعتماد على مصادر خارجية · يعمل دون إنترنت · فكرة وإعداد: حسن العاقول",
+ version_line:"الإصدار 1.2 · ملف واحد · يعمل دون إنترنت ويزامن عبر Firebase عند الاتصال · فكرة وإعداد: حسن العاقول",
  confirm_title:"تأكيد", btn_confirm:"تأكيد", btn_cancel:"إلغاء", btn_save:"حفظ", btn_add:"إضافة",
  edit_item:"تعديل الصنف", err_code_name:"الكود والاسم مطلوبان", err_code_used:"الكود مستخدم لصنف آخر", ok_edited:"تم التعديل ✓",
  del_item_q:"حذف الصنف \"{name}\" وكل تشغيلاته وحركاته؟", btn_del_item:"حذف الصنف", ok_deleted:"تم الحذف",
@@ -708,6 +709,7 @@ en:{
  u_added:"User added ✓", u_exists:"Username already exists", u_need:"Complete the required fields",
  u_role_changed:"Role changed ✓", u_deleted:"User deleted", u_pass_changed:"Password changed ✓",
  u_not_authorized:"This page is for the super admin only", u_no_self_delete:"You can't delete your own account",
+ u_th_status:"Status", u_active:"Active", u_disabled:"Disabled", u_disable:"Disable account", u_enable:"Enable account", u_disable_q:"Disable “{u}”? They won't be able to sign in until re-enabled.", u_disabled_ok:"Account disabled ✓", u_enabled_ok:"Account enabled ✓", u_no_self_disable:"You can't disable your own account", login_disabled:"This account is disabled — contact the super admin",
  u_perms:"Pages available to this account", u_perms_need:"Select at least one page", u_edit_perms:"Edit available pages",
  u_perms_for:"Available pages for: {u}", u_perms_saved:"Permissions saved ✓", perms_all:"All pages", perms_none:"No pages available",
  u_new_pass:"New password", u_reset_for:"Change password: {u}", u_del_q:"Delete user \"{u}\"?",
@@ -821,7 +823,7 @@ en:{
  set_sync:"Cloud sync (optional)", set_sync_hint:"For multi-device use",
  sync_desc:"The system works fully offline and saves on this device. To sync team data across devices it can later be connected to a free service such as <b>Firebase Firestore</b> or <b>JSONBin.io</b>.",
  sync_title2:"Multi-device sync", sync_status_lbl:"Status:",
- sync_off:"Off", sync_connecting:"Connecting…", sync_live:"Connected & synced", sync_error:"Connection failed", sync_offline:"Offline — local only",
+ sync_off:"Off", sync_connecting:"Connecting…", sync_live:"Connected & synced", sync_error:"Connection failed", sync_offline:"Offline — local only", sync_too_big:"⚠️ The database is close to the sync limit (1MB) — export a backup and review archiving", sync_push_fail:"Could not upload changes — saved locally, will retry automatically", sync_new_data:"Updates arrived from another device — they will show after you finish this form", sync_merged:"Your changes were merged with another device ✓", err_past_exp:"An expired lot cannot be received", dis_expired_excluded:"⛔ {q} units in expired lots ({lots}) are excluded from dispensing automatically — dispose them from Inventory.", imp_skipped:"Skipped {n} rows:", imp_r_missing:"missing fields", imp_r_date:"invalid date (accepted: YYYY-MM-DD or DD/MM/YYYY)", imp_r_expired:"expired", imp_r_qty:"invalid quantity", imp_row:"Row {n}", imp_dup_q:"This file was already imported on {d}. Importing again will double the quantities. Continue?", audit_h:"Audit log (last 200 events)", audit_empty:"No events yet", th_time:"Time", th_action:"Action", th_detail:"Details", aud_login:"Sign in", aud_user_add:"Add user", aud_user_role:"Change role", aud_user_perms:"Edit permissions", aud_user_pass:"Change password", aud_user_rename:"Rename user", aud_user_del:"Delete user", aud_user_disable:"Disable user", aud_user_enable:"Enable user", aud_settings:"Edit settings", aud_restore:"Restore backup", aud_wipe:"Wipe all data", aud_zero:"Zero stock", aud_reseed:"Load sample data", aud_item_del:"Delete item", aud_lot_del:"Delete lot", lst_disposed_lock:"This lot is disposed and cannot be adjusted",
  sync_workspace:"Shared Workspace ID", sync_workspace_ph:"e.g., bloodbank-dammam",
  sync_config:"Firebase config (firebaseConfig)", sync_config_ph:"Paste the full firebaseConfig object { apiKey:..., projectId:... }",
  sync_connect:"🔗 Connect & sync", sync_disconnect:"Disconnect",
@@ -831,7 +833,7 @@ en:{
  set_data:"Sample data & reset", btn_reseed:"🧪 Reload sample data", btn_wipe:"🗑 Wipe all data",
  btn_zero_stock:"🔄 Zero inventory (keep items)", btn_zero_confirm:"Zero inventory", ok_zeroed:"Inventory zeroed — all quantities are now zero; items and lists kept ✓", zero_q:"All quantities, lots, and movements will be reset to zero, while keeping the item list and approved lists. A backup will be downloaded first. Continue?",
  data_note:"Before real use, wipe the sample data and enter your real data.",
- version_line:"Version 1.1 · single self-contained file · works offline · Idea & Preparation: Hasan Alagoul",
+ version_line:"Version 1.2 · single file · works offline and syncs via Firebase when online · Idea & design: Hasan Al-Aqool",
  confirm_title:"Confirm", btn_confirm:"Confirm", btn_cancel:"Cancel", btn_save:"Save", btn_add:"Add",
  edit_item:"Edit item", err_code_name:"Code and name are required", err_code_used:"Code already used by another item", ok_edited:"Updated ✓",
  del_item_q:"Delete item \"{name}\" with all its lots and movements?", btn_del_item:"Delete item", ok_deleted:"Deleted",
@@ -984,7 +986,7 @@ const KEY="bbdammam_inv_v1";
 const PERM_ROUTES=["dashboard","receive","inventory","dispense","reorder","barcode","products","import","reports","trace","log"];
 const blank=()=>({items:[],lots:[],txns:[],disposals:[],recalls:[],tempLogs:[],settings:{user:"admin",pass:"1234",warnDays:60,seeded:false,customLabs:[],customCatalog:[],orders:{},suppliers:[],tempUnits:[],permsMigrated:false,users:[{u:"admin",p:"1234",role:"superadmin",perms:PERM_ROUTES.slice()}]}});
 function normalize(d){ const base=blank(); d=d||{}; const incoming=d.settings||{}; const hadUsers=Array.isArray(incoming.users)&&incoming.users.length>0;
-  d.settings=Object.assign(base.settings,incoming); d.items=d.items||[]; d.lots=d.lots||[]; d.txns=d.txns||[]; d.disposals=d.disposals||[]; d.recalls=d.recalls||[]; d.tempLogs=d.tempLogs||[]; d.settings.customLabs=d.settings.customLabs||[]; d.settings.customCatalog=d.settings.customCatalog||[]; d.settings.orders=d.settings.orders||{}; d.settings.suppliers=d.settings.suppliers||[]; d.settings.tempUnits=d.settings.tempUnits||[];
+  d.settings=Object.assign(base.settings,incoming); d.items=d.items||[]; d.lots=d.lots||[]; d.txns=d.txns||[]; d.disposals=d.disposals||[]; d.recalls=d.recalls||[]; d.tempLogs=d.tempLogs||[]; d.audit=d.audit||[]; d.settings.customLabs=d.settings.customLabs||[]; d.settings.customCatalog=d.settings.customCatalog||[]; d.settings.orders=d.settings.orders||{}; d.settings.suppliers=d.settings.suppliers||[]; d.settings.tempUnits=d.settings.tempUnits||[];
   if(!hadUsers){ d.settings.users=[{u:incoming.user||"admin",p:incoming.pass||"1234",role:"superadmin",perms:PERM_ROUTES.slice()}]; d.settings.permsMigrated=true; }
   if(!d.settings.permsMigrated){
     (d.settings.users||[]).forEach(u=>{ if(u.role==="admin") u.role="superadmin"; if(!Array.isArray(u.perms)) u.perms=PERM_ROUTES.slice(); });
@@ -997,7 +999,9 @@ function load(){
     return normalize(JSON.parse(raw));
   }catch(e){ console.error("load",e); return seedFirstRun(blank()); }
 }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){ toast(t("save_fail"),"err"); } schedulePush(); }
+function save(){ localEdits++; setDirty(true); try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){ toast(t("save_fail"),"err"); } schedulePush(); }
+const nowTS=()=>new Date().toISOString();
+function audit(action,detail){ DB.audit=DB.audit||[]; DB.audit.push({id:uid(),ts:nowTS(),user:(typeof currentUser!=="undefined"&&currentUser)?currentUser.u:"—",action,detail:String(detail||"")}); if(DB.audit.length>2000) DB.audit=DB.audit.slice(-2000); }
 
 /* ===================== Utils ===================== */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -1013,12 +1017,19 @@ function fmtH(iso){ if(!iso)return ""; try{ const l=LANG==="en"?"en-SA-u-ca-isla
   return new Intl.DateTimeFormat(l,{year:"numeric",month:"long",day:"numeric"}).format(new Date(iso+"T00:00:00"))+t("hijri_suffix"); }catch(e){return "";} }
 const daysTo=iso=>Math.ceil((new Date(iso+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/86400000);
 DB=load();
-if(!localStorage.getItem(KEY)) save();
+if(!localStorage.getItem(KEY)){ try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
 
 /* ===================== Derived ===================== */
 const isRej=l=>!!l.rejected;
-const isHeld=l=>l.qc==="pending"||l.qc==="failed"||!!l.recalled; /* محجوزة: غير قابلة للصرف (تحت فحص QC / فشل / مستدعاة) */
+const isHeld=l=>l.qc==="pending"||l.qc==="failed"||!!l.recalled||!!l.disposed; /* محجوزة: غير قابلة للصرف (تحت فحص QC / فشل / مستدعاة) */
 const availLots=code=>DB.lots.filter(l=>l.code===code&&l.qtyRemaining>0&&!isRej(l)&&!isHeld(l)).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"));
+const isExpLot=l=>!!l.expiry&&daysTo(l.expiry)<0;
+/* قابلة للصرف فعلاً: متاحة وغير منتهية الصلاحية */
+const dispLots=code=>availLots(code).filter(l=>!isExpLot(l));
+const dispQtyOf=code=>dispLots(code).reduce((s,l)=>s+(+l.qtyRemaining||0),0);
+/* كمية حركة صرف تخص تشغيلة معيّنة (يستخدم تفصيل lots إن وُجد) */
+function txnLotQty(x,lk){ if(Array.isArray(x.lots)&&x.lots.length) return x.lots.filter(d=>String(d.lot||"").toLowerCase()===lk).reduce((s,d)=>s+(+d.take||0),0); return +x.qty||0; }
+const txnSign=x=>(x.type==="out"||x.type==="dispose"||(x.type==="adjust"&&x.delta<0))?"−":"+";
 const allLotsOf=code=>DB.lots.filter(l=>l.code===code).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"));
 const availQtyOf=code=>DB.lots.filter(l=>l.code===code&&!isRej(l)&&!isHeld(l)).reduce((s,l)=>s+(+l.qtyRemaining||0),0);
 const rejectedQtyOf=code=>DB.lots.filter(l=>l.code===code&&isRej(l)).reduce((s,l)=>s+(+l.qtyRemaining||0),0);
@@ -1057,7 +1068,7 @@ function init(){
   applyStaticI18n();
   if(getSyncCfg()) startSync();
   const su=sessionStorage.getItem("inv_user");
-  if(su){ const f=(DB.settings.users||[]).find(x=>x.u===su); if(f){ currentUser={u:f.u,role:f.role,perms:f.perms||[]}; openApp(); } }
+  if(su){ const f=(DB.settings.users||[]).find(x=>x.u===su); if(f&&!f.disabled){ currentUser={u:f.u,role:f.role,perms:f.perms||[]}; openApp(); } }
   document.addEventListener("keydown",e=>{
     if(e.key==="Enter"&&$("login").style.display!=="none") App.login();
     if(e.key==="Escape") closeModal();
@@ -1081,7 +1092,8 @@ function toggleLang(){
 function login(){
   const u=$("lg-user").value.trim(), p=$("lg-pass").value;
   const found=(DB.settings.users||[]).find(x=>x.u===u&&x.p===p);
-  if(found){ currentUser={u:found.u,role:found.role,perms:found.perms||[]}; sessionStorage.setItem("inv_user",found.u); $("lg-err").textContent=""; openApp(); }
+  if(found&&found.disabled){ $("lg-err").textContent=t("login_disabled"); $("lg-pass").value=""; return; }
+  if(found){ currentUser={u:found.u,role:found.role,perms:found.perms||[]}; sessionStorage.setItem("inv_user",found.u); $("lg-err").textContent=""; audit("aud_login",found.u); save(); openApp(); }
   else{ $("lg-err").textContent=t("login_err"); $("lg-pass").value=""; }
 }
 function logout(){ sessionStorage.removeItem("inv_user"); currentUser=null; location.reload(); }
@@ -1179,8 +1191,10 @@ function toggleCollapse(){ const c=localStorage.getItem("inv_collapsed")==="1"; 
 
 const afterRender={};
 function lockedHtml(){ return `<div class="panel"><div class="panel-b"><div class="empty"><div class="em-ic">${svgIcon("lock",36,1.5)}</div><h4>${t("u_not_authorized")}</h4></div></div></div>`; }
+let curRoute=null;
 function go(route,pushHistory){
   if(pushHistory!==false) location.hash=route;
+  curRoute=route; pendingRefresh=false;
   document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.route===route));
   $("side").classList.remove("open");
   const r=pages[route]?route:"dashboard";
@@ -1191,7 +1205,7 @@ function go(route,pushHistory){
   try{ uxBadges(); uxBnavActive(r); uxBindKpis(); }catch(e){}
   window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",()=>{ go(location.hash.replace("#","")||"dashboard",false); });
+window.addEventListener("hashchange",()=>{ const r=location.hash.replace("#","")||"dashboard"; if(r!==curRoute) go(r,false); });
 
 let toastT;
 function toast(msg,type){ const el=$("toast"); el.textContent=msg; el.className="show "+(type||"");
@@ -1532,21 +1546,21 @@ function doReceive(print){
   if(!lot)return toast(t("err_lot"),"err");
   if(!exp)return toast(t("err_exp"),"err");
   if(!qty||qty<=0)return toast(t("err_qty"),"err");
-  if(daysTo(exp)<0&&!confirm(t("confirm_past_exp")))return;
+  if(daysTo(exp)<0)return toast(t("err_past_exp"),"err");
   let it=DB.items.find(i=>i.code===code);
   if(!it){ it={id:uid(),code,name,manufacturer:v("rc-man"),category:$("rc-cat").value,unit:$("rc-unit").value,minQty:+$("rc-min").value||0,createdAt:new Date().toISOString()}; DB.items.push(it); }
   else{ it.name=name||it.name; it.manufacturer=v("rc-man")||it.manufacturer; it.category=$("rc-cat").value; it.unit=$("rc-unit").value; it.minQty=+$("rc-min").value||0; }
   let lotRec = !rejected && !needQC && DB.lots.find(l=>l.code===code&&l.lot===lot&&l.expiry===exp&&!isRej(l)&&!isHeld(l));
   if(lotRec){ lotRec.qtyReceived+=qty; lotRec.qtyRemaining+=qty; }
   else{ const nl={id:uid(),code,lot,expiry:exp,qtyReceived:qty,qtyRemaining:qty,supplier:v("rc-sup"),lab,inspection:insp,rejected,receivedAt:($("rc-date").value||todayISO())}; if(needQC)nl.qc="pending"; DB.lots.push(nl); }
-  DB.txns.push({id:uid(),type:"in",code,lot,qty,date:($("rc-date").value||todayISO()),party:v("rc-sup")||t("party_incoming"),lab,inspection:insp,note:(needQC?(t("qc_quarantined_note")+(v("rc-note")?" — "+v("rc-note"):"")):v("rc-note")),user:curUser()});
+  DB.txns.push({id:uid(),ts:nowTS(),type:"in",code,lot,qty,date:($("rc-date").value||todayISO()),party:v("rc-sup")||t("party_incoming"),lab,inspection:insp,note:(needQC?(t("qc_quarantined_note")+(v("rc-note")?" — "+v("rc-note"):"")):v("rc-note")),user:curUser()});
   save();
   toast(rejected?t("ok_receive_rejected"):(needQC?t("ok_receive_qc"):t("ok_receive")), rejected?"err":(needQC?"":"ok"));
   if(print){ go("barcode"); setTimeout(()=>pickBarcode(code,lot),60); } else go("receive");
 }
 
 /* Dispense */
-function dispenseAvail(){ return DB.items.filter(i=>availQtyOf(i.code)>0); }
+function dispenseAvail(){ return DB.items.filter(i=>dispQtyOf(i.code)>0); }
 function dispenseGroupsHTML(){
   const avail=dispenseAvail(); let unclassified=false;
   const present=new Set();
@@ -1567,7 +1581,7 @@ pages.dispense=()=>{
   <div class="panel"><div class="panel-b">
   ${avail.length?`<div class="form-grid">
     <div class="full"><label>${t("cat_group")}</label><select id="ds-group" onchange="App.dispenseGroupChange()"><option value="all">${t("filter_all")}</option>${dispenseGroupsHTML()}</select></div>
-    <div class="full"><label class="req">${t("f_item")}</label><select id="ds-code" onchange="App.dispenseInfo()"><option value="">${t("pick_solution")}</option>${avail.map(i=>`<option value="${esc(i.code)}">${esc(i.name)} (${esc(i.code)}) — ${t("avail_short",{q:num(availQtyOf(i.code))})}</option>`).join("")}</select></div>
+    <div class="full"><label class="req">${t("f_item")}</label><select id="ds-code" onchange="App.dispenseInfo()"><option value="">${t("pick_solution")}</option>${avail.map(i=>`<option value="${esc(i.code)}">${esc(i.name)} (${esc(i.code)}) — ${t("avail_short",{q:num(dispQtyOf(i.code))})}</option>`).join("")}</select></div>
     <div id="ds-kits-wrap" style="display:none"><label id="ds-kits-lbl"></label><input id="ds-kits" type="number" min="0" step="any" placeholder="${t("f_dis_kits_ph")}" oninput="App.dispenseKits()"></div>
     <div><label class="req">${t("f_dis_qty")}</label><input id="ds-qty" type="number" min="1" placeholder="0"></div>
     <div><label>${t("f_dis_lab")}</label><select id="ds-lab">${opts(labs())}</select></div>
@@ -1580,14 +1594,16 @@ pages.dispense=()=>{
 };
 function dispenseGroupChange(){
   const gk=$("ds-group").value; const items=dispenseItemsFor(gk); const sel=$("ds-code");
-  sel.innerHTML=`<option value="">${t("pick_solution")}</option>`+items.map(i=>`<option value="${esc(i.code)}">${esc(i.name)} (${esc(i.code)}) — ${t("avail_short",{q:num(availQtyOf(i.code))})}</option>`).join("");
+  sel.innerHTML=`<option value="">${t("pick_solution")}</option>`+items.map(i=>`<option value="${esc(i.code)}">${esc(i.name)} (${esc(i.code)}) — ${t("avail_short",{q:num(dispQtyOf(i.code))})}</option>`).join("");
   dispenseInfo();
 }
 function dispenseInfo(){
   const code=$("ds-code").value; const box=$("ds-info"); const kw=$("ds-kits-wrap");
   if(!code){box.innerHTML=""; if(kw){kw.style.display="none"; $("ds-kits").value="";} return;}
-  const lots=availLots(code);
+  const lots=dispLots(code);
   let h="";
+  const expL=availLots(code).filter(isExpLot);
+  if(expL.length) h+=`<div class="help-box" style="background:var(--danger-soft);border-color:#f3c9c4;color:var(--danger);margin-bottom:8px">${t("dis_expired_excluded",{q:num(expL.reduce((s,l)=>s+(+l.qtyRemaining||0),0)),lots:esc(expL.map(l=>l.lot||"—").join("، "))})}</div>`;
   const ci=catFind(code);
   if(ci&&ci.per){ const kitL=lbl(CAT_KITS[ci.kit]||{ar:"",en:""}); const unitL=labelOf(UNITS,ci.u);
     h+=`<div class="help-box" style="background:var(--warn-soft);border-color:#f0d9a0;color:#8a5a00;margin-bottom:8px">${t("dis_kit_hint",{kit:esc(kitL),per:num(ci.per),unit:esc(unitL)})}</div>`;
@@ -1607,19 +1623,20 @@ function doDispense(){
   const code=$("ds-code").value, qty=+$("ds-qty").value;
   if(!code)return toast(t("err_pick_item"),"err");
   if(!qty||qty<=0)return toast(t("err_qty"),"err");
-  const avail=availQtyOf(code);
+  const avail=dispQtyOf(code);
   if(qty>avail)return toast(t("err_over",{q:num(qty),a:num(avail)}),"err");
   const lab=$("ds-lab").value, date=$("ds-date").value||todayISO(), note=$("ds-note").value.trim();
   const it=DB.items.find(i=>i.code===code);
-  const lots=availLots(code); // oldest expiry first (FIFO)
+  const lots=dispLots(code); // oldest expiry first (FIFO), expired excluded
   // plan the FIFO allocation WITHOUT mutating
   let rem=qty; const plan=[];
   for(const l of lots){ if(rem<=0)break; const take=Math.min(rem,l.qtyRemaining); plan.push({l,take}); rem-=take; }
   const oldest=plan.length?plan[0].l:null;
-  const oldestExpired=oldest&&oldest.expiry&&daysTo(oldest.expiry)<0;
+  const oldestExpired=false; const expL=availLots(code).filter(isExpLot);
   const newLots=plan.filter(p=>p.l.qtyRemaining===p.l.qtyReceived).map(p=>p.l.lot||"—");
   // build alerts
   let alerts="";
+  if(expL.length) alerts+=`<div class="help-box" style="background:var(--danger-soft);border-color:#f3c9c4;color:var(--danger);margin-bottom:8px">${t("dis_expired_excluded",{q:num(expL.reduce((s,l)=>s+(+l.qtyRemaining||0),0)),lots:esc(expL.map(l=>l.lot||"—").join("، "))})}</div>`;
   if(oldestExpired) alerts+=`<div class="help-box" style="background:var(--danger-soft);border-color:#f3c9c4;color:var(--danger);margin-bottom:8px">${t("dis_alert_expired",{lot:esc(oldest.lot||"—"),d:fmtG(oldest.expiry)})}</div>`;
   else if(lots.length>1) alerts+=`<div class="help-box" style="background:var(--warn-soft);border-color:#f0d9a0;color:#8a5a00;margin-bottom:8px">${t("dis_alert_older",{lot:esc(oldest?oldest.lot||"—":"—"),d:oldest?fmtG(oldest.expiry):"—"})}</div>`;
   if(newLots.length) alerts+=`<div class="help-box" style="margin-bottom:8px">${t("dis_alert_newlot",{lots:esc(newLots.join("، "))})}</div>`;
@@ -1641,11 +1658,11 @@ function doDispense(){
   $("dc-yes").onclick=()=>{ const prevLot=($("l2l-prevlot")||{}).value||""; closeModal(); commitDispense(code,qty,lab,date,note,prevLot,planNewLot); };
 }
 function commitDispense(code,qty,lab,date,note,prevLot,knownNewLot){
-  const avail=availQtyOf(code);
+  const avail=dispQtyOf(code);
   if(qty>avail)return toast(t("err_over",{q:num(qty),a:num(avail)}),"err");
   let rem=qty; const used=[], usedDetail=[]; let hasNewLot=false;
-  for(const l of availLots(code)){if(rem<=0)break;const take=Math.min(rem,l.qtyRemaining);if(l.qtyRemaining===l.qtyReceived)hasNewLot=true;l.qtyRemaining-=take;rem-=take;used.push(l.lot||"—");usedDetail.push({lot:l.lot||"—",expiry:l.expiry||"",take});}
-  DB.txns.push({id:uid(),type:"out",code,lot:used.join(", "),qty,date,party:labelOf(labs(),lab),lab,note,user:curUser()});
+  for(const l of dispLots(code)){if(rem<=0)break;const take=Math.min(rem,l.qtyRemaining);if(l.qtyRemaining===l.qtyReceived)hasNewLot=true;l.qtyRemaining-=take;rem-=take;used.push(l.lot||"—");usedDetail.push({lot:l.lot||"—",expiry:l.expiry||"",take,lotId:l.id});}
+  DB.txns.push({id:uid(),ts:nowTS(),type:"out",code,lot:used.join(", "),lots:usedDetail.map(d=>({lot:d.lot,expiry:d.expiry,take:d.take,lotId:d.lotId})),qty,date,party:labelOf(labs(),lab),lab,note,user:curUser()});
   save(); toast(t("ok_dispense"),"ok");
   if(needsL2L(code)&&hasNewLot){ const it=DB.items.find(i=>i.code===code); printL2LForm(it||{code,name:code,unit:""},usedDetail,qty,lab,date,prevLot||"",knownNewLot||used.join(", ")); }
   // reset form in place without full page re-render
@@ -1945,7 +1962,7 @@ function renderLog(){
   let h=`<div class="tbl-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_type")}</th><th>${t("th_code")}</th><th>${t("th_name")}</th><th>${t("th_lot")}</th><th class="num">${t("th_qty")}</th><th>${t("th_lab")}</th><th>${t("th_party")}</th><th>${t("th_inspection")}</th><th>${t("th_user")}</th><th>${t("th_notes")}</th></tr></thead><tbody>`;
   rows.forEach(x=>{const m=meta[x.type]||meta.adjust; const it=DB.items.find(i=>i.code===x.code);
     const insp = x.type==="in"&&x.inspection ? `<span class="tag ${x.inspection==="rejected"?"danger":"ok"}">${labelOf(INSPECT,x.inspection)}</span>` : "—";
-    h+=`<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${tt[x.type]||x.type}</span></td><td class="mono">${esc(x.code)}</td><td>${esc(it?it.name:"—")}</td><td class="mono">${esc(x.lot||"—")}</td><td class="num"><b>${(x.type==="out"||x.type==="dispose")?"−":"+"}${num(x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${insp}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;});
+    h+=`<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${tt[x.type]||x.type}</span></td><td class="mono">${esc(x.code)}</td><td>${esc(it?it.name:"—")}</td><td class="mono">${esc(x.lot||"—")}</td><td class="num"><b>${txnSign(x)}${num(x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${insp}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;});
   h+=`</tbody></table></div><div class="stat-line"><span>${t("moves_count",{n:num(rows.length)})}</span></div>`;
   $("logBody").innerHTML=h;
 }
@@ -2042,7 +2059,7 @@ function renderTrace(){
   const moves=DB.txns.filter(x=>String(x.lot||"").toLowerCase().split(/,\s*/).map(s=>s.trim()).includes(ql));
   if(!lots.length&&!moves.length){ box.innerHTML=`<div class="empty"><div class="em-ic">${svgIcon("ban",36,1.5)}</div><h4>${t("trace_not_found")}</h4></div>`; return; }
   const recv=lots.reduce((s,l)=>s+(+l.qtyReceived||0),0), rem=lots.reduce((s,l)=>s+(+l.qtyRemaining||0),0);
-  const disp=moves.filter(x=>x.type==="out").reduce((s,x)=>s+(+x.qty||0),0), destroyed=moves.filter(x=>x.type==="dispose").reduce((s,x)=>s+(+x.qty||0),0);
+  const disp=moves.filter(x=>x.type==="out").reduce((s,x)=>s+txnLotQty(x,ql),0), destroyed=moves.filter(x=>x.type==="dispose").reduce((s,x)=>s+(+x.qty||0),0);
   const meta={in:{cls:"ok",i:"📥"},out:{cls:"danger",i:"📤"},adjust:{cls:"info",i:"⚖️"},dispose:{cls:"danger",i:"🚮"}};
   const tt={in:t("f_in"),out:t("f_out"),adjust:t("f_adjust"),dispose:t("f_dispose")};
   let h=`<div class="grid kpis" style="margin:6px 0 14px">
@@ -2051,7 +2068,7 @@ function renderTrace(){
     <div class="kpi"><div class="kpi-body"><div class="lbl">${t("trace_sum_destroyed")}</div><div class="val">${num(destroyed)}</div></div><div class="kpi-ic red">${svgIcon("trash",24)}</div></div>
     <div class="kpi"><div class="kpi-body"><div class="lbl">${t("trace_sum_rem")}</div><div class="val">${num(rem)}</div></div><div class="kpi-ic greend">${svgIcon("package",24)}</div></div></div>`;
   h+=`<div class="panel"><div class="panel-h"><h3>${t("trace_lots_h")}</h3></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_name")}</th><th>${t("th_code")}</th><th>${t("th_exp")}</th><th class="num">${t("th_received")}</th><th class="num">${t("th_remaining")}</th><th>${t("th_lab")}</th><th>${t("th_supplier")}</th><th>${t("th_status")}</th></tr></thead><tbody>${lots.length?lots.map(l=>{const it=DB.items.find(i=>i.code===l.code);const st=lotStatus(l);return `<tr><td><b>${esc(it?it.name:l.code)}</b></td><td class="mono">${esc(l.code)}</td><td>${fmtG(l.expiry)}</td><td class="num">${num(l.qtyReceived)}</td><td class="num"><b>${num(l.qtyRemaining)}</b></td><td>${esc(labelOf(labs(),l.lab))}</td><td>${esc(l.supplier||"—")}</td><td><span class="tag ${st.cls}">${lotStatusText(st)}</span></td></tr>`;}).join(""):`<tr><td colspan="8" class="muted" style="text-align:center">—</td></tr>`}</tbody></table></div></div></div>`;
-  h+=`<div class="panel"><div class="panel-h"><h3>${t("trace_moves_h")}</h3><span class="hint">${t("moves_count",{n:num(moves.length)})}</span></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_type")}</th><th class="num">${t("th_qty")}</th><th>${t("th_lab")}</th><th>${t("th_party")}</th><th>${t("th_user")}</th><th>${t("th_notes")}</th></tr></thead><tbody>${moves.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>{const m=meta[x.type]||meta.adjust;return `<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${tt[x.type]||x.type}</span></td><td class="num"><b>${(x.type==="out"||x.type==="dispose")?"−":"+"}${num(x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;}).join("")}</tbody></table></div></div></div>`;
+  h+=`<div class="panel"><div class="panel-h"><h3>${t("trace_moves_h")}</h3><span class="hint">${t("moves_count",{n:num(moves.length)})}</span></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_type")}</th><th class="num">${t("th_qty")}</th><th>${t("th_lab")}</th><th>${t("th_party")}</th><th>${t("th_user")}</th><th>${t("th_notes")}</th></tr></thead><tbody>${moves.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>{const m=meta[x.type]||meta.adjust;return `<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${tt[x.type]||x.type}</span></td><td class="num"><b>${txnSign(x)}${num(x.type==="out"?txnLotQty(x,ql):x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;}).join("")}</tbody></table></div></div></div>`;
   box.innerHTML=h;
 }
 
@@ -2107,15 +2124,16 @@ pages.settings=()=>{
   ${isSuperAdmin()?`<div class="panel"><div class="panel-h"><h3>${t("set_data")}</h3></div><div class="panel-b">
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn soft" onclick="App.zeroStock()">${t("btn_zero_stock")}</button><button class="btn ghost" onclick="App.reseed()">${t("btn_reseed")}</button><button class="btn danger" onclick="App.wipe()">${t("btn_wipe")}</button></div>
     <p class="muted" style="font-size:12px;margin-bottom:0">${t("data_note")}</p>
-  </div></div>`:""}
+  </div></div>
+  <div class="panel"><div class="panel-h"><h3>${t("audit_h")}</h3></div><div class="panel-b">${(DB.audit||[]).length?`<div class="tbl-wrap"><table style="font-size:13px"><thead><tr><th>${t("th_time")}</th><th>${t("th_user")}</th><th>${t("th_action")}</th><th>${t("th_detail")}</th></tr></thead><tbody>${(DB.audit||[]).slice(-200).reverse().map(a=>`<tr><td class="mono">${esc(String(a.ts||"").replace("T"," ").slice(0,16))}</td><td>${esc(a.user)}</td><td>${esc(t(a.action))}</td><td>${esc(a.detail||"—")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">${t("audit_empty")}</p>`}</div></div>`:""}
   <div style="text-align:center;color:var(--muted);font-size:12px;margin-top:8px">${t("version_line")}</div>`;
 };
 afterRender.settings=()=>{ setSyncStatus(syncState); };
 function saveSettings(){
   DB.settings.warnDays=Math.max(1,+$("st-warn").value||60);
   const np=$("st-newpass")?$("st-newpass").value:"";
-  if(np){ const me=(DB.settings.users||[]).find(x=>x.u===curUser()); if(me) me.p=np; }
-  save(); toast(t("ok_edited"),"ok"); if($("st-newpass"))$("st-newpass").value="";
+  if(np){ const me=(DB.settings.users||[]).find(x=>x.u===curUser()); if(me) me.p=np; audit("aud_user_pass",curUser()); }
+  audit("aud_settings","warnDays="+DB.settings.warnDays); save(); toast(t("ok_edited"),"ok"); if($("st-newpass"))$("st-newpass").value="";
 }
 function addLab(){
   const ar=$("lab-ar").value.trim(), en=$("lab-en").value.trim();
@@ -2126,17 +2144,18 @@ function delLab(k){ DB.settings.customLabs=(DB.settings.customLabs||[]).filter(l
 function addSupplier(){ const name=$("sup-name").value.trim(); if(!name)return toast(t("sup_need"),"err");
   DB.settings.suppliers=DB.settings.suppliers||[]; DB.settings.suppliers.push({id:uid(),name,contact:$("sup-contact").value.trim(),reg:$("sup-reg").value.trim(),status:$("sup-status").value}); save(); toast(t("ok_sup_added"),"ok"); go("settings"); }
 function delSupplier(id){ DB.settings.suppliers=(DB.settings.suppliers||[]).filter(s=>s.id!==id); save(); go("settings"); }
-function backup(){ download(new Blob([JSON.stringify(DB,null,2)],{type:"application/json"}),`${t("fn_backup")}_${todayISO()}.json`); toast(t("ok_backup"),"ok"); }
+function backup(){ if(!isSuperAdmin())return toast(t("u_not_authorized"),"err"); download(new Blob([JSON.stringify(DB,null,2)],{type:"application/json"}),`${t("fn_backup")}_${todayISO()}.json`); toast(t("ok_backup"),"ok"); }
 function restore(ev){
+  if(!isSuperAdmin()){ ev.target.value=""; return toast(t("u_not_authorized"),"err"); }
   const f=ev.target.files[0]; if(!f)return; const r=new FileReader();
   r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.items||!d.lots||!d.txns) throw new Error(t("invalid_file"));
-    confirmAction(t("restore_q"),()=>{ const base=blank(); d.settings=Object.assign(base.settings,d.settings||{}); DB=d; save(); toast(t("ok_imported"),"ok"); go("dashboard"); },t("btn_replace_data"));
+    confirmAction(t("restore_q"),()=>{ try{ backup(); }catch(e){} const keepAudit=(DB.audit||[]).slice(); DB=normalize(d); DB.audit=keepAudit; audit("aud_restore",f.name); save(); toast(t("ok_imported"),"ok"); go("dashboard"); },t("btn_replace_data"));
   }catch(e){ toast(t("read_fail",{msg:e.message}),"err"); } };
   r.readAsText(f); ev.target.value="";
 }
-function reseed(){ confirmAction(t("reseed_q"),()=>{ DB=seedFirstRun(blank(),true); save(); toast(t("ok_sample"),"ok"); go("dashboard"); },t("btn_load_sample")); }
-function wipe(){ confirmAction(t("wipe_q"),()=>{ const s=DB.settings; DB=blank(); DB.settings=s; DB.settings.seeded=true; save(); toast(t("ok_wiped"),"ok"); go("dashboard"); },t("btn_wipe_all")); }
-function zeroStock(){ confirmAction(t("zero_q"),()=>{ try{ backup(); }catch(e){} DB.lots=[]; DB.txns=[]; save(); toast(t("ok_zeroed"),"ok"); go("inventory"); },t("btn_zero_confirm")); }
+function reseed(){ if(!isSuperAdmin())return toast(t("u_not_authorized"),"err"); confirmAction(t("reseed_q"),()=>{ try{ backup(); }catch(e){} const s=DB.settings, a=DB.audit; DB=seedFirstRun(blank(),true); DB.settings=s; DB.audit=a; audit("aud_reseed",""); save(); toast(t("ok_sample"),"ok"); go("dashboard"); },t("btn_load_sample")); }
+function wipe(){ if(!isSuperAdmin())return toast(t("u_not_authorized"),"err"); confirmAction(t("wipe_q"),()=>{ try{ backup(); }catch(e){} const s=DB.settings, a=DB.audit; DB=blank(); DB.settings=s; DB.audit=a; DB.settings.seeded=true; audit("aud_wipe",""); save(); toast(t("ok_wiped"),"ok"); go("dashboard"); },t("btn_wipe_all")); }
+function zeroStock(){ if(!isSuperAdmin())return toast(t("u_not_authorized"),"err"); confirmAction(t("zero_q"),()=>{ try{ backup(); }catch(e){} DB.lots=[]; DB.txns=[]; audit("aud_zero",""); save(); toast(t("ok_zeroed"),"ok"); go("inventory"); },t("btn_zero_confirm")); }
 
 /* ===== User management (super admin only) ===== */
 const permChecks=(cls,checked)=>NAVS.filter(n=>!n.admin).map(n=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><input type="checkbox" class="${cls}" value="${n.r}" ${checked.includes(n.r)?"checked":""}> ${t(n.k)}</label>`).join("");
@@ -2156,15 +2175,17 @@ pages.users=()=>{
     </div>
     <hr class="sep"><button class="btn" onclick="App.addUser()">${t("u_add")}</button>
   </div></div>
-  <div class="panel"><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("u_th_user")}</th><th>${t("u_th_role")}</th><th>${t("u_th_perms")}</th><th>${t("u_th_actions")}</th></tr></thead><tbody>
-  ${users.map(u=>{const sup=u.role==="superadmin"; return `<tr><td><b>${esc(u.u)}</b>${u.u===curUser()?` <span class="tag mut">${t("acct_current")}</span>`:""}</td>
+  <div class="panel"><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("u_th_user")}</th><th>${t("u_th_role")}</th><th>${t("u_th_perms")}</th><th>${t("u_th_status")}</th><th>${t("u_th_actions")}</th></tr></thead><tbody>
+  ${users.map(u=>{const sup=u.role==="superadmin"; return `<tr${u.disabled?' style="opacity:.6"':""}><td><b>${esc(u.u)}</b>${u.u===curUser()?` <span class="tag mut">${t("acct_current")}</span>`:""}</td>
     <td><span class="tag ${sup?"ok":u.role==="admin"?"info":"mut"}">${roleLabelOf(u)}</span></td>
     <td style="white-space:normal;max-width:280px">${esc(permsLabelOf(u))}</td>
+    <td><span class="tag ${u.disabled?"danger":"ok"}">${t(u.disabled?"u_disabled":"u_active")}</span></td>
     <td><div class="row-actions">
       ${sup?"":`<button class="icon-btn" title="${t(u.role==="admin"?"u_make_user":"u_make_admin")}" aria-label="${t(u.role==="admin"?"u_make_user":"u_make_admin")}" onclick="App.setRole('${jsq(u.u)}')">${u.role==="admin"?"⬇️":"⬆️"}</button>
       <button class="icon-btn" title="${t("u_edit_perms")}" aria-label="${t("u_edit_perms")}" onclick="App.editPerms('${jsq(u.u)}')">🛡️</button>`}
       <button class="icon-btn" title="${t("u_rename")}" aria-label="${t("u_rename")}" onclick="App.renameUser('${jsq(u.u)}')">✏️</button>
       <button class="icon-btn" title="${t("u_reset")}" aria-label="${t("u_reset")}" onclick="App.resetUserPass('${jsq(u.u)}')">🔑</button>
+      ${sup||u.u===curUser()?"":`<button class="icon-btn" title="${t(u.disabled?"u_enable":"u_disable")}" aria-label="${t(u.disabled?"u_enable":"u_disable")}" onclick="App.toggleUserDisabled('${jsq(u.u)}')">${u.disabled?"✅":"⛔"}</button>`}
       ${sup?"":`<button class="icon-btn danger" title="${t("u_delete")}" aria-label="${t("u_delete")}" onclick="App.delUser('${jsq(u.u)}')">🗑</button>`}
     </div></td></tr>`;}).join("")}
   </tbody></table></div></div></div>`;
@@ -2176,14 +2197,14 @@ function addUser(){
   if((DB.settings.users||[]).some(x=>x.u===u))return toast(t("u_exists"),"err");
   const perms=[...document.querySelectorAll(".nu-perm:checked")].map(el=>el.value);
   if(!perms.length)return toast(t("u_perms_need"),"err");
-  DB.settings.users.push({u,p,role,perms}); save(); toast(t("u_added"),"ok"); go("users");
+  DB.settings.users.push({u,p,role,perms}); audit("aud_user_add",u+" ("+role+")"); save(); toast(t("u_added"),"ok"); go("users");
 }
 function setRole(u){
   if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
   const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr||usr.role==="superadmin")return;
   usr.role = usr.role==="admin"?"user":"admin";
   if(u===curUser()&&currentUser) currentUser.role=usr.role;
-  save(); toast(t("u_role_changed"),"ok"); go("users");
+  audit("aud_user_role",u+" → "+usr.role); save(); toast(t("u_role_changed"),"ok"); go("users");
 }
 function editPerms(u){
   if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
@@ -2195,7 +2216,7 @@ function editPerms(u){
     if(!perms.length)return toast(t("u_perms_need"),"err");
     usr.perms=perms;
     if(u===curUser()&&currentUser){ currentUser.perms=perms; renderSidebar(); }
-    save(); closeModal(); toast(t("u_perms_saved"),"ok"); go("users");
+    audit("aud_user_perms",u+": "+perms.join(",")); save(); closeModal(); toast(t("u_perms_saved"),"ok"); go("users");
   };
 }
 function resetUserPass(u){
@@ -2203,7 +2224,7 @@ function resetUserPass(u){
   const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr)return;
   modal(t("u_reset_for",{u:u}),`<div class="field"><label>${t("u_new_pass")}</label><input id="rp-pass" type="text"></div>`,
     `<button class="btn" id="rp-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  $("rp-save").onclick=()=>{ const np=$("rp-pass").value; if(!np)return toast(t("u_need"),"err"); usr.p=np; save(); closeModal(); toast(t("u_pass_changed"),"ok"); };
+  $("rp-save").onclick=()=>{ const np=$("rp-pass").value; if(!np)return toast(t("u_need"),"err"); usr.p=np; audit("aud_user_pass",u); save(); closeModal(); toast(t("u_pass_changed"),"ok"); };
 }
 function renameUser(u){
   if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
@@ -2216,14 +2237,21 @@ function renameUser(u){
     if(nu!==u&&(DB.settings.users||[]).some(x=>x.u===nu))return toast(t("u_exists"),"err");
     usr.u=nu;
     if(u===curUser()&&currentUser){ currentUser.u=nu; sessionStorage.setItem("inv_user",nu); }
-    save(); closeModal(); toast(t("u_username_changed"),"ok"); go("users");
+    audit("aud_user_rename",u+" → "+nu); save(); closeModal(); toast(t("u_username_changed"),"ok"); go("users");
   };
+}
+function toggleUserDisabled(u){
+  if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
+  if(u===curUser())return toast(t("u_no_self_disable"),"err");
+  const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr||usr.role==="superadmin")return toast(t("u_not_authorized"),"err");
+  const apply=()=>{ usr.disabled=!usr.disabled; if(!usr.disabled) delete usr.disabled; audit(usr.disabled?"aud_user_disable":"aud_user_enable",u); save(); toast(t(usr.disabled?"u_disabled_ok":"u_enabled_ok"),"ok"); go("users"); };
+  if(usr.disabled) apply(); else confirmAction(t("u_disable_q",{u:u}),apply,t("u_disable"));
 }
 function delUser(u){
   if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
   if(u===curUser())return toast(t("u_no_self_delete"),"err");
   const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr||usr.role==="superadmin")return toast(t("u_not_authorized"),"err");
-  confirmAction(t("u_del_q",{u:u}),()=>{ DB.settings.users=DB.settings.users.filter(x=>x.u!==u); save(); toast(t("u_deleted"),"ok"); go("users"); },t("u_delete"));
+  confirmAction(t("u_del_q",{u:u}),()=>{ DB.settings.users=DB.settings.users.filter(x=>x.u!==u); audit("aud_user_del",u); save(); toast(t("u_deleted"),"ok"); go("users"); },t("u_delete"));
 }
 
 /* ===== Product management ===== */
@@ -2307,40 +2335,57 @@ function parseCSV(text){
   return rows.filter(r=>r.some(x=>String(x).trim()!==""));
 }
 function mapKey(list,val,fb){ if(val==null||val==="")return fb; const s=String(val).trim().toLowerCase(); const o=list.find(x=>String(x.k).toLowerCase()===s||String(x.ar).toLowerCase()===s||String(x.en).toLowerCase()===s); return o?o.k:fb; }
-function normDate(s){ s=String(s||"").trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s; const d=new Date(s); return isNaN(d.getTime())?s:d.toISOString().slice(0,10); }
+/* يقبل YYYY-MM-DD أو DD/MM/YYYY أو رقم تاريخ Excel التسلسلي — ويرجع "" لأي صيغة أخرى (لا تخمين بالصيغة الأمريكية) */
+function normDate(s){ s=String(s||"").trim(); let m;
+  const ok=(y,mo,d)=>{ const dt=new Date(Date.UTC(y,mo-1,d)); return (y>=2000&&y<=2100&&dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d)?`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`:""; };
+  if((m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))) return ok(+m[1],+m[2],+m[3]);
+  if((m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))) return ok(+m[3],+m[2],+m[1]);
+  if(/^\d{5}$/.test(s)){ const dt=new Date(Date.UTC(1899,11,30)+(+s)*86400000); return ok(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()); }
+  return ""; }
+function textHash(str){ let h=5381; for(let i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))|0; return (h>>>0).toString(36)+"_"+str.length; }
+let impHash="", impName="";
 function importFile(ev){
   const f=ev.target.files&&ev.target.files[0]; if(!f)return;
   const rd=new FileReader();
   rd.onload=()=>{ try{
-    const rows=parseCSV(rd.result);
+    let txt; const buf=rd.result;
+    try{ txt=new TextDecoder("utf-8",{fatal:true}).decode(buf); }catch(e){ try{ txt=new TextDecoder("windows-1256").decode(buf); }catch(e2){ txt=new TextDecoder("utf-8").decode(buf); } }
+    impHash=textHash(txt); impName=f.name;
+    const rows=parseCSV(txt);
     if(rows.length<2){ impRows=[]; $("imp-preview").innerHTML=`<div class="help-box">${t("imp_none")}</div>`; return; }
     const head=rows[0].map(h=>String(h).replace(/^\uFEFF/,"").trim().toLowerCase());
     const idx=n=>head.indexOf(n);
     if(["code","name","lot","expiry","qty"].some(n=>idx(n)<0)){ impRows=[]; $("imp-preview").innerHTML=`<div class="help-box">${t("imp_cols_missing")}</div>`; return; }
-    impRows=[];
+    impRows=[]; const skipped=[];
     for(let r=1;r<rows.length;r++){ const c=rows[r], g=n=>{ const i=idx(n); return i>=0?String(c[i]||"").trim():""; };
-      const code=g("code"),name=g("name"),lot=g("lot"),exp=normDate(g("expiry")),qty=+g("qty");
-      if(!code||!name||!lot||!exp||!qty||qty<=0) continue;
+      const code=g("code"),name=g("name"),lot=g("lot"),rawExp=g("expiry"),exp=normDate(rawExp),qty=+g("qty");
+      const bad=(!code||!name||!lot||!rawExp)?"imp_r_missing":(!exp?"imp_r_date":(!(qty>0)?"imp_r_qty":(daysTo(exp)<0?"imp_r_expired":"")));
+      if(bad){ skipped.push(t("imp_row",{n:r+1})+": "+t(bad)+(bad==="imp_r_date"?" ("+rawExp+")":"")); continue; }
       impRows.push({code,name,manufacturer:g("manufacturer"),category:mapKey(CATS,g("category"),"other"),unit:mapKey(UNITS,g("unit"),"test"),minQty:+g("minqty")||0,lot,expiry:exp,qty,supplier:g("supplier"),lab:mapKey(labs(),g("lab"),"store"),inspection:mapKey(INSPECT,g("inspection"),"accepted")});
     }
     ev.target.value="";
-    if(!impRows.length){ $("imp-preview").innerHTML=`<div class="help-box">${t("imp_none")}</div>`; return; }
-    $("imp-preview").innerHTML=`<div class="panel" style="margin-top:6px"><div class="panel-h"><h3>${t("imp_preview_h",{n:impRows.length})}</h3><button class="btn" onclick="App.importRows()">${t("imp_do",{n:impRows.length})}</button></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_code")}</th><th>${t("th_name")}</th><th>${t("f_lot")}</th><th>${t("th_exp")}</th><th class="num">${t("th_qty")}</th><th>${t("f_lab")}</th><th>${t("f_inspection")}</th></tr></thead><tbody>${impRows.slice(0,80).map(x=>`<tr><td><span class="tag mut mono">${esc(x.code)}</span></td><td>${esc(x.name)}</td><td>${esc(x.lot)}</td><td>${esc(fmtG(x.expiry))}</td><td class="num">${num(x.qty)}</td><td>${esc(labelOf(labs(),x.lab))}</td><td>${x.inspection==="rejected"?`<span class="tag danger">${esc(labelOf(INSPECT,"rejected"))}</span>`:`<span class="tag ok">${esc(labelOf(INSPECT,"accepted"))}</span>`}</td></tr>`).join("")}</tbody></table></div>${impRows.length>80?`<p class="muted" style="font-size:12px">${t("imp_more",{n:impRows.length-80})}</p>`:""}</div></div>`;
+    const skH=skipped.length?`<div class="help-box" style="background:var(--warn-soft);border-color:#f0d9a0;color:#8a5a00;margin-bottom:8px"><b>${t("imp_skipped",{n:num(skipped.length)})}</b><br>${skipped.slice(0,30).map(esc).join("<br>")}${skipped.length>30?"<br>…":""}</div>`:"";
+    if(!impRows.length){ $("imp-preview").innerHTML=skH+`<div class="help-box">${t("imp_none")}</div>`; return; }
+    $("imp-preview").innerHTML=skH+`<div class="panel" style="margin-top:6px"><div class="panel-h"><h3>${t("imp_preview_h",{n:impRows.length})}</h3><button class="btn" onclick="App.importRows()">${t("imp_do",{n:impRows.length})}</button></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_code")}</th><th>${t("th_name")}</th><th>${t("f_lot")}</th><th>${t("th_exp")}</th><th class="num">${t("th_qty")}</th><th>${t("f_lab")}</th><th>${t("f_inspection")}</th></tr></thead><tbody>${impRows.slice(0,80).map(x=>`<tr><td><span class="tag mut mono">${esc(x.code)}</span></td><td>${esc(x.name)}</td><td>${esc(x.lot)}</td><td>${esc(fmtG(x.expiry))}</td><td class="num">${num(x.qty)}</td><td>${esc(labelOf(labs(),x.lab))}</td><td>${x.inspection==="rejected"?`<span class="tag danger">${esc(labelOf(INSPECT,"rejected"))}</span>`:`<span class="tag ok">${esc(labelOf(INSPECT,"accepted"))}</span>`}</td></tr>`).join("")}</tbody></table></div>${impRows.length>80?`<p class="muted" style="font-size:12px">${t("imp_more",{n:impRows.length-80})}</p>`:""}</div></div>`;
   }catch(e){ $("imp-preview").innerHTML=`<div class="help-box">${t("imp_bad")}</div>`; } };
   rd.onerror=()=>{ $("imp-preview").innerHTML=`<div class="help-box">${t("imp_bad")}</div>`; };
-  rd.readAsText(f,"utf-8");
+  rd.readAsArrayBuffer(f);
 }
-function importRows(){
+function importRows(force){
   if(!impRows.length)return;
+  const hist=DB.settings.importHist||(DB.settings.importHist=[]);
+  const prev=impHash&&hist.find(h=>h.h===impHash);
+  if(prev&&force!==true) return confirmAction(t("imp_dup_q",{d:prev.d}),()=>importRows(true),t("btn_confirm"));
+  if(impHash){ hist.push({h:impHash,d:todayISO(),n:impName,by:curUser()}); if(hist.length>100) hist.splice(0,hist.length-100); }
   let n=0;
   impRows.forEach(x=>{ const rejected=x.inspection==="rejected";
     let it=DB.items.find(i=>i.code===x.code);
     if(!it){ it={id:uid(),code:x.code,name:x.name,manufacturer:x.manufacturer,category:x.category,unit:x.unit,minQty:x.minQty,createdAt:new Date().toISOString()}; DB.items.push(it); }
     else { it.name=x.name||it.name; if(x.manufacturer)it.manufacturer=x.manufacturer; }
-    let lotRec=!rejected&&DB.lots.find(l=>l.code===x.code&&l.lot===x.lot&&l.expiry===x.expiry&&!isRej(l));
+    let lotRec=!rejected&&DB.lots.find(l=>l.code===x.code&&l.lot===x.lot&&l.expiry===x.expiry&&!isRej(l)&&!isHeld(l));
     if(lotRec){ lotRec.qtyReceived+=x.qty; lotRec.qtyRemaining+=x.qty; }
     else { DB.lots.push({id:uid(),code:x.code,lot:x.lot,expiry:x.expiry,qtyReceived:x.qty,qtyRemaining:x.qty,supplier:x.supplier,lab:x.lab,inspection:x.inspection,rejected,receivedAt:todayISO()}); }
-    DB.txns.push({id:uid(),type:"in",code:x.code,lot:x.lot,qty:x.qty,date:todayISO(),party:x.supplier||t("party_incoming"),lab:x.lab,inspection:x.inspection,note:"CSV",user:curUser()});
+    DB.txns.push({id:uid(),ts:nowTS(),type:"in",code:x.code,lot:x.lot,qty:x.qty,date:todayISO(),party:x.supplier||t("party_incoming"),lab:x.lab,inspection:x.inspection,note:"CSV",user:curUser()});
     n++;
   });
   const cnt=n; impRows=[]; save(); toast(t("imp_done",{n:cnt}),"ok"); go("inventory");
@@ -2368,7 +2413,7 @@ function editItem(id){
   };
 }
 function delItem(id){ const it=DB.items.find(i=>i.id===id); if(!it)return;
-  confirmAction(t("del_item_q",{name:it.name}),()=>{ DB.items=DB.items.filter(i=>i.id!==id); DB.lots=DB.lots.filter(l=>l.code!==it.code); DB.txns=DB.txns.filter(x=>x.code!==it.code); save(); toast(t("ok_deleted"),"ok"); renderInv(); },t("btn_del_item")); }
+  confirmAction(t("del_item_q",{name:it.name}),()=>{ DB.items=DB.items.filter(i=>i.id!==id); DB.lots=DB.lots.filter(l=>l.code!==it.code); audit("aud_item_del",it.code+" — "+it.name); save(); toast(t("ok_deleted"),"ok"); renderInv(); },t("btn_del_item")); }
 function addLot(code){ const it=DB.items.find(i=>i.code===code);
   modal(t("add_lot_title",{name:it?it.name:code}),`<div class="form-grid">
     <div><label class="req">${t("f_lot")}</label><input id="al-lot"></div>
@@ -2381,24 +2426,25 @@ function addLot(code){ const it=DB.items.find(i=>i.code===code);
   $("al-save").onclick=()=>{
     const lot=$("al-lot").value.trim(),exp=$("al-exp").value,qty=+$("al-qty").value,insp=$("al-insp").value,lab=$("al-lab").value,rej=(insp==="rejected");
     if(!lot||!exp||!qty||qty<=0)return toast(t("err_complete_req"),"err");
+    if(daysTo(exp)<0)return toast(t("err_past_exp"),"err");
     DB.lots.push({id:uid(),code,lot,expiry:exp,qtyReceived:qty,qtyRemaining:qty,supplier:$("al-sup").value.trim(),lab,inspection:insp,rejected:rej,receivedAt:todayISO()});
-    DB.txns.push({id:uid(),type:"in",code,lot,qty,date:todayISO(),party:$("al-sup").value.trim()||t("party_incoming"),lab,inspection:insp,note:t("manual_lot_note"),user:curUser()});
+    DB.txns.push({id:uid(),ts:nowTS(),type:"in",code,lot,qty,date:todayISO(),party:$("al-sup").value.trim()||t("party_incoming"),lab,inspection:insp,note:t("manual_lot_note"),user:curUser()});
     save(); closeModal(); toast(t("ok_lot_added"),"ok"); renderInv();
   };
 }
-function adjustLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return;
+function adjustLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return; if(l.disposed)return toast(t("lst_disposed_lock"),"err");
   modal(t("adjust_lot_title"),`<p class="muted" style="margin-top:0">${t("adjust_lot_info",{lot:`<b class="mono">${esc(l.lot||"—")}</b>`,q:`<b>${num(l.qtyRemaining)}</b>`})}</p>
     <div class="field"><label>${t("f_new_remaining")}</label><input id="aj-qty" type="number" min="0" value="${l.qtyRemaining}"></div>
     <div class="field"><label>${t("f_adjust_reason")}</label><input id="aj-note" placeholder="${t("adjust_reason_ph")}"></div>`,
     `<button class="btn" id="aj-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
   $("aj-save").onclick=()=>{ const q=+$("aj-qty").value; if(q<0||isNaN(q))return toast(t("err_bad_qty"),"err");
-    const diff=q-l.qtyRemaining; l.qtyRemaining=q; if(l.qtyReceived<q)l.qtyReceived=q;
-    DB.txns.push({id:uid(),type:"adjust",code:l.code,lot:l.lot,qty:Math.abs(diff),date:todayISO(),party:t("party_count"),lab:l.lab,note:$("aj-note").value.trim()||(diff>=0?t("adj_inc"):t("adj_dec")),user:curUser()});
+    const diff=q-l.qtyRemaining; if(diff===0){ closeModal(); return; } l.qtyRemaining=q; if(l.qtyReceived<q)l.qtyReceived=q;
+    DB.txns.push({id:uid(),ts:nowTS(),type:"adjust",code:l.code,lot:l.lot,qty:Math.abs(diff),delta:diff,date:todayISO(),party:t("party_count"),lab:l.lab,note:$("aj-note").value.trim()||(diff>=0?t("adj_inc"):t("adj_dec")),user:curUser()});
     save(); closeModal(); toast(t("ok_qty_adjusted"),"ok"); renderInv();
   };
 }
 function delLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return;
-  confirmAction(t("del_lot_q",{lot:l.lot||"—",q:num(l.qtyRemaining)}),()=>{ DB.lots=DB.lots.filter(x=>x.id!==id); save(); toast(t("ok_lot_deleted"),"ok"); renderInv(); },t("btn_del_lot")); }
+  confirmAction(t("del_lot_q",{lot:l.lot||"—",q:num(l.qtyRemaining)}),()=>{ DB.lots=DB.lots.filter(x=>x.id!==id); audit("aud_lot_del",l.code+" / "+(l.lot||"—")+" — "+num(l.qtyRemaining)); save(); toast(t("ok_lot_deleted"),"ok"); renderInv(); },t("btn_del_lot")); }
 function disposeLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return; const it=DB.items.find(i=>i.code===l.code);
   modal(t("dispose_title"),`<p class="muted" style="margin-top:0">${t("dispose_info",{name:`<b>${esc(it?it.name:l.code)}</b>`,lot:`<b class="mono">${esc(l.lot||"—")}</b>`,q:`<b>${num(l.qtyRemaining)}</b>`})}</p>
     <div class="form-grid">
@@ -2411,8 +2457,8 @@ function disposeLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return; const
   $("dp-save").onclick=()=>{ const reason=$("dp-reason").value.trim(), by=$("dp-by").value.trim()||curUser(), date=$("dp-date").value||todayISO(), note=$("dp-note").value.trim();
     if(!reason)return toast(t("dispose_need_reason"),"err");
     const qty=l.qtyRemaining;
-    DB.disposals.push({id:uid(),code:l.code,name:it?it.name:l.code,lot:l.lot||"",expiry:l.expiry||"",qty,reason,by,date,lab:l.lab||"",note});
-    DB.txns.push({id:uid(),type:"dispose",code:l.code,lot:l.lot,qty,date,party:reason,lab:l.lab,note:t("dispose_txn_note",{reason})+(note?(" — "+note):""),user:curUser()});
+    DB.disposals.push({id:uid(),ts:nowTS(),code:l.code,name:it?it.name:l.code,lot:l.lot||"",expiry:l.expiry||"",qty,reason,by,date,lab:l.lab||"",note});
+    DB.txns.push({id:uid(),ts:nowTS(),type:"dispose",code:l.code,lot:l.lot,qty,date,party:reason,lab:l.lab,note:t("dispose_txn_note",{reason})+(note?(" — "+note):""),user:curUser()});
     l.qtyRemaining=0; l.disposed=true; l.disposeReason=reason; l.disposeBy=by; l.disposeDate=date;
     save(); closeModal(); toast(t("ok_disposed"),"ok"); renderInv();
   };
@@ -2428,14 +2474,14 @@ function releaseQC(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.qc!=="pendi
     `<button class="btn" id="qc-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
   $("qc-save").onclick=()=>{ const res=$("qc-result").value, by=$("qc-by").value.trim()||curUser(), date=$("qc-date").value||todayISO(), note=$("qc-note").value.trim();
     l.qc=res; l.qcBy=by; l.qcDate=date; l.qcNote=note;
-    DB.txns.push({id:uid(),type:"adjust",code:l.code,lot:l.lot,qty:l.qtyRemaining,date,party:t("qc_party"),lab:l.lab,note:(res==="released"?t("qc_released_note"):t("qc_failed_note"))+(note?(" — "+note):""),user:curUser()});
+    DB.txns.push({id:uid(),ts:nowTS(),type:"adjust",code:l.code,lot:l.lot,qty:l.qtyRemaining,date,party:t("qc_party"),lab:l.lab,note:(res==="released"?t("qc_released_note"):t("qc_failed_note"))+(note?(" — "+note):""),user:curUser()});
     save(); closeModal(); toast(res==="released"?t("ok_qc_released"):t("ok_qc_failed"), res==="released"?"ok":"err"); renderInv();
   };
 }
 function recallLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.recalled)return; const it=DB.items.find(i=>i.code===l.code);
   const lk=String(l.lot||"").toLowerCase();
   const impact=DB.txns.filter(x=>x.type==="out"&&String(x.lot||"").toLowerCase().split(/,\s*/).map(s=>s.trim()).includes(lk));
-  const dispTotal=impact.reduce((s,x)=>s+(+x.qty||0),0);
+  const dispTotal=impact.reduce((s,x)=>s+txnLotQty(x,lk),0);
   modal(t("recall_title"),`<p class="muted" style="margin-top:0">${t("recall_info",{name:`<b>${esc(it?it.name:l.code)}</b>`,lot:`<b class="mono">${esc(l.lot||"—")}</b>`,q:`<b>${num(l.qtyRemaining)}</b>`})}</p>
     <div class="help-box" style="background:var(--danger-soft);border-color:#f3c9c4;color:var(--danger);margin-bottom:10px">${t("recall_impact",{n:num(impact.length),q:num(dispTotal)})}</div>
     <div class="form-grid">
@@ -2449,8 +2495,8 @@ function recallLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.recalled)re
     const sameLots=DB.lots.filter(x=>x.code===l.code&&String(x.lot||"")===String(l.lot||"")&&!x.disposed);
     const heldQty=sameLots.reduce((s,x)=>s+(+x.qtyRemaining||0),0);
     sameLots.forEach(x=>{ x.recalled=true; x.recallReason=reason; x.recallRef=ref; x.recallBy=by; x.recallDate=date; });
-    DB.recalls.push({id:uid(),code:l.code,name:it?it.name:l.code,lot:l.lot||"",reason,ref,by,date,heldQty,dispatchedQty:dispTotal});
-    DB.txns.push({id:uid(),type:"adjust",code:l.code,lot:l.lot,qty:heldQty,date,party:t("recall_party"),lab:l.lab,note:t("recall_txn_note",{reason})+(ref?(" ["+ref+"]"):""),user:curUser()});
+    DB.recalls.push({id:uid(),ts:nowTS(),code:l.code,name:it?it.name:l.code,lot:l.lot||"",reason,ref,by,date,heldQty,dispatchedQty:dispTotal});
+    DB.txns.push({id:uid(),ts:nowTS(),type:"adjust",code:l.code,lot:l.lot,qty:heldQty,date,party:t("recall_party"),lab:l.lab,note:t("recall_txn_note",{reason})+(ref?(" ["+ref+"]"):""),user:curUser()});
     save(); closeModal(); toast(t("ok_recalled"),"err"); renderInv();
   };
 }
@@ -2464,7 +2510,7 @@ function exportCSV(kind){
   }else if(kind==="log"){
     name=t("fn_log"); rows.push([t("th_date"),t("th_type"),t("th_code"),t("th_name"),t("th_lot"),t("th_qty"),t("th_lab"),t("th_party"),t("col_inspection"),t("th_user"),t("th_notes")]);
     const tt={in:t("f_in"),out:t("f_out"),adjust:t("f_adjust"),dispose:t("f_dispose")};
-    DB.txns.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(x=>{const it=DB.items.find(i=>i.code===x.code);rows.push([x.date,tt[x.type]||x.type,x.code,it?it.name:"",x.lot||"",((x.type==="out"||x.type==="dispose")?"-":"+")+x.qty,labelOf(labs(),x.lab),x.party||"",x.inspection?labelOf(INSPECT,x.inspection):"",x.user||"",x.note||""]);});
+    DB.txns.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(x=>{const it=DB.items.find(i=>i.code===x.code);rows.push([x.date,tt[x.type]||x.type,x.code,it?it.name:"",x.lot||"",(txnSign(x)==="−"?"-":"+")+x.qty,labelOf(labs(),x.lab),x.party||"",x.inspection?labelOf(INSPECT,x.inspection):"",x.user||"",x.note||""]);});
   }else if(kind==="expiry"){
     name=t("fn_expiry"); rows.push([t("th_name"),t("th_code"),t("th_lot"),t("th_exp"),t("th_remaining"),t("days_left"),t("th_lab"),t("col_inspection"),t("th_status")]);
     DB.lots.filter(l=>l.qtyRemaining>0).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999")).forEach(l=>{const it=DB.items.find(i=>i.code===l.code);const st=lotStatus(l);rows.push([it?it.name:"",l.code,l.lot||"",l.expiry||"",l.qtyRemaining,l.expiry?daysTo(l.expiry):"",labelOf(labs(),l.lab),l.inspection?labelOf(INSPECT,l.inspection):"",lotStatusText(st)]);});
@@ -2551,7 +2597,6 @@ function seedFirstRun(db,force){
 /* ===== Multi-device sync (Firebase Firestore — optional, offline-first) ===== */
 const SYNC_KEY="inv_sync_cfg";
 var fbApp=null, fbDoc=null, fbUnsub=null, syncState="off", applyingRemote=false, pushTimer=null;
-const SYNC_PIN="121985";
 let syncUnlocked=false;
 const BUILTIN_SYNC={workspace:"bloodbank-dammam",config:{apiKey:"AIzaSyBLs1q9ryZZYI5Br9yBi7sSXk-92HVklRI",authDomain:"bloodbank-dammam.firebaseapp.com",projectId:"bloodbank-dammam",storageBucket:"bloodbank-dammam.firebasestorage.app",messagingSenderId:"165465917721",appId:"1:165465917721:web:2989e02513f51e6c101d88"}};
 function getSyncCfg(){ try{ const ls=JSON.parse(localStorage.getItem(SYNC_KEY)||"null"); if(ls&&ls.config&&ls.config.projectId&&ls.workspace) return ls; }catch(e){} return (BUILTIN_SYNC&&BUILTIN_SYNC.config&&BUILTIN_SYNC.config.projectId&&BUILTIN_SYNC.workspace)?BUILTIN_SYNC:null; }
@@ -2573,41 +2618,118 @@ function loadJS(src){ return new Promise((res,rej)=>{ if([...document.scripts].s
 async function ensureFB(){ if(window.firebase&&window.firebase.firestore)return;
   await loadJS("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
   await loadJS("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"); }
-function parseCfg(txt){ try{return JSON.parse(txt);}catch(e){} try{return (new Function("return ("+txt+")"))();}catch(e){return null;} }
-function adoptRemote(data){ applyingRemote=true; try{ uxMarkSynced(); DB=normalize(data); localStorage.setItem(KEY,JSON.stringify(DB));
-  if($("app").style.display==="block") go(location.hash.replace("#","")||"dashboard"); }finally{ applyingRemote=false; } }
-function pushNow(){ if(!fbDoc)return Promise.resolve(); return fbDoc.set({data:DB,updatedAt:Date.now(),by:curUser()}).then(r=>{uxMarkSynced();return r;}); }
-function schedulePush(){ if(!fbDoc||applyingRemote)return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>{ pushNow().catch(e=>console.error("push",e)); },600); }
+function parseCfg(txt){ try{return JSON.parse(txt);}catch(e){return null;} }
+/* ---- مزامنة آمنة من التعارض ----
+   - لا رفع قبل قراءة ناجحة من الخادم (syncReady)
+   - الرفع عبر معاملة Transaction: إن تغيّرت الوثيقة منذ آخر مزامنة يُدمج ثلاثياً (الأساس/المحلي/البعيد) بدل الكتابة فوقها
+   - الكميات تُدمج كفرق (delta) فلا يضيع صرف متزامن من جهازين
+   - جهاز بلا أساس محفوظ لا يستطيع حذف أو استبدال سجلات موجودة على الخادم — يضيف فقط */
+const BASE_KEY="inv_sync_base", DIRTY_KEY="inv_sync_dirty";
+const SYNC_COLS=["items","lots","txns","disposals","recalls","tempLogs","audit"];
+const NUM_DELTA=["qtyRemaining","qtyReceived"];
+let syncBase=null, syncStamp=null, syncReady=false, pushing=false, localEdits=0, retryTimer=null, sizeWarned=false, pendingRefresh=false;
+try{ const b=JSON.parse(localStorage.getItem(BASE_KEY)||"null"); if(b&&b.data){ syncBase=b.data; syncStamp=b.stamp; } }catch(e){}
+const isDirty=()=>{ try{ return localStorage.getItem(DIRTY_KEY)==="1"; }catch(e){ return false; } };
+function setDirty(v){ try{ v?localStorage.setItem(DIRTY_KEY,"1"):localStorage.removeItem(DIRTY_KEY); }catch(e){} }
+const clone=o=>JSON.parse(JSON.stringify(o));
+const jeq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function setBase(data,stamp){ syncBase=clone(data); syncStamp=stamp; try{ localStorage.setItem(BASE_KEY,JSON.stringify({stamp,data:syncBase})); }catch(e){} }
+function mergeRec(b,l,r){ const out=Object.assign({},r);
+  new Set([...Object.keys(l),...Object.keys(b)]).forEach(k=>{ if(jeq(l[k],b[k]))return;
+    if(NUM_DELTA.includes(k)&&typeof r[k]==="number"&&typeof b[k]==="number"&&typeof l[k]==="number") out[k]=r[k]+(l[k]-b[k]);
+    else if(l[k]===undefined) delete out[k]; else out[k]=l[k]; });
+  return out; }
+function mergeDB(base,local,remote){
+  const out=normalize(clone(remote)); local=normalize(clone(local)); base=base?normalize(clone(base)):null;
+  SYNC_COLS.forEach(c=>{
+    const bm=new Map((base?base[c]:[]).map(x=>[x.id,x])), lm=new Map((local[c]||[]).map(x=>[x.id,x])), rIds=new Set();
+    const res=[];
+    (out[c]||[]).forEach(r=>{ rIds.add(r.id); const b=bm.get(r.id), l=lm.get(r.id);
+      if(!base){ res.push(r); return; }                 /* بلا أساس: البعيد يفوز */
+      if(!l){ if(!b) res.push(r); return; }              /* حُذف محلياً ← يُحذف */
+      res.push(!b||jeq(l,b)?r:mergeRec(b,l,r)); });
+    (local[c]||[]).forEach(l=>{ if(rIds.has(l.id))return; if(base&&bm.has(l.id))return; /* حُذف بعيداً */ res.push(l); });
+    out[c]=res; });
+  const bs=base?base.settings:null, ls=local.settings;
+  Object.keys(ls).forEach(k=>{ if(bs){ if(!jeq(ls[k],bs[k])) out.settings[k]=ls[k]; } else if(out.settings[k]===undefined) out.settings[k]=ls[k]; });
+  return out; }
+function refreshUser(){ if(!currentUser)return; const f=(DB.settings.users||[]).find(x=>x.u===currentUser.u);
+  if(!f||f.disabled){ logout(); return; } const ch=f.role!==currentUser.role||!jeq(f.perms||[],currentUser.perms||[]);
+  currentUser.role=f.role; currentUser.perms=f.perms||[]; if(ch){ try{ renderSidebar(); }catch(e){} } }
+function busyEditing(){ const r=curRoute||""; const ae=document.activeElement;
+  return ["receive","dispense","import"].includes(r) || ($("modalBg")&&$("modalBg").style.display!=="none"&&$("modal").innerHTML!=="") || (ae&&$("view")&&$("view").contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)); }
+function rerender(){ if($("app").style.display!=="block")return;
+  if(busyEditing()){ if(!pendingRefresh){ pendingRefresh=true; toast(t("sync_new_data")); } return; }
+  pendingRefresh=false; go(location.hash.replace("#","")||"dashboard",false); }
+function adoptRemote(data){ applyingRemote=true; try{ uxMarkSynced(); DB=normalize(data); localStorage.setItem(KEY,JSON.stringify(DB)); refreshUser(); rerender(); }finally{ applyingRemote=false; } }
+async function pushNow(){
+  if(!fbDoc||!syncReady||pushing)return; pushing=true; clearTimeout(retryTimer);
+  const editsAtStart=localEdits, snap=clone(DB); let wrote=null, merged=false;
+  try{
+    const fs=window.firebase.firestore();
+    await fs.runTransaction(async tx=>{
+      const s=await tx.get(fbDoc); const d=s.exists?s.data():null;
+      let data=snap; merged=false;
+      if(d&&d.data&&d.updatedAt!==syncStamp){ data=mergeDB(syncBase,snap,d.data); merged=true; }
+      const sz=JSON.stringify(data).length;
+      if(sz>1000000) throw new Error("too_big");
+      if(sz>850000&&!sizeWarned){ sizeWarned=true; setTimeout(()=>toast(t("sync_too_big"),"err"),0); }
+      const stamp=Date.now();
+      tx.set(fbDoc,{data,updatedAt:stamp,by:curUser()});
+      wrote={data,stamp};
+    });
+    setBase(wrote.data,wrote.stamp);
+    if(localEdits===editsAtStart){ setDirty(false); if(merged){ adoptRemote(wrote.data); toast(t("sync_merged"),"ok"); } }
+    else { DB=normalize(mergeDB(snap,DB,wrote.data)); localStorage.setItem(KEY,JSON.stringify(DB)); }
+    uxMarkSynced(); setSyncStatus("live");
+  }catch(e){ console.error("push",e);
+    setSyncStatus(navigator.onLine===false?"offline":"error");
+    toast(e&&e.message==="too_big"?t("sync_too_big"):t("sync_push_fail"),"err");
+    retryTimer=setTimeout(()=>{ if(isDirty()) pushNow(); },20000);
+  }finally{ pushing=false; if(wrote&&localEdits!==editsAtStart) schedulePush(); if(lateSnap){ const d=lateSnap; lateSnap=null; onRemote(d); } }
+}
+let lateSnap=null;
+function onRemote(d){ if(d.updatedAt===syncStamp)return;
+  if(pushing){ lateSnap=d; return; }
+  if(isDirty()){ schedulePush(); return; }
+  setBase(d.data,d.updatedAt); adoptRemote(d.data); }
+function schedulePush(){ if(!fbDoc||!syncReady||applyingRemote)return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>{ pushNow(); },600); }
 async function startSync(){
   const cfg=getSyncCfg(); if(!cfg||!cfg.config||!cfg.workspace){ setSyncStatus("off"); return; }
-  setSyncStatus("connecting");
+  setSyncStatus("connecting"); syncReady=false;
   try{
     await ensureFB();
     if(!fbApp){ fbApp = (window.firebase.apps&&window.firebase.apps.length) ? window.firebase.app() : window.firebase.initializeApp(cfg.config); }
     const fs=window.firebase.firestore();
-    fbDoc=fs.collection("inventory_sync").doc(cfg.workspace);
-    const snap=await fbDoc.get();
-    if(snap.exists && snap.data() && snap.data().data){ adoptRemote(snap.data().data); }
-    else { await pushNow(); }
+    const doc=fs.collection("inventory_sync").doc(cfg.workspace);
+    const snap=await doc.get({source:"server"});   /* يفشل دون اتصال — فلا رفع قبل معرفة حالة الخادم */
+    fbDoc=doc;
+    const d=snap.exists?snap.data():null;
+    if(d&&d.data){
+      if(isDirty()){ syncReady=true; await pushNow(); }      /* تغييرات محلية معلّقة ← دمج آمن */
+      else { setBase(d.data,d.updatedAt); adoptRemote(d.data); syncReady=true; }
+    } else { syncReady=true; setDirty(true); await pushNow(); }
     if(fbUnsub)fbUnsub();
-    fbUnsub=fbDoc.onSnapshot(s=>{ if(s.metadata.hasPendingWrites)return; const d=s.data(); if(d&&d.data) adoptRemote(d.data); },
+    fbUnsub=fbDoc.onSnapshot(s=>{ if(s.metadata.hasPendingWrites)return; const d=s.data(); if(!d||!d.data)return;
+        onRemote(d); },
       e=>{ console.error("snap",e); setSyncStatus("error"); });
     setSyncStatus("live");
-  }catch(e){ console.error("sync",e); setSyncStatus("error"); }
+  }catch(e){ console.error("sync",e); setSyncStatus(navigator.onLine===false?"offline":"error");
+    clearTimeout(retryTimer); retryTimer=setTimeout(()=>{ if(!syncReady&&getSyncCfg()) startSync(); },30000); }
 }
+window.addEventListener("online",()=>{ if(!getSyncCfg())return; if(!syncReady) startSync(); else if(isDirty()) schedulePush(); });
 function connectSync(){
+  if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
   const ws=$("sy-ws").value.trim(), cfgTxt=$("sy-cfg").value.trim();
   if(!ws||!cfgTxt)return toast(t("sync_need"),"err");
   const cfg=parseCfg(cfgTxt); if(!cfg||!cfg.projectId)return toast(t("sync_bad_cfg"),"err");
   localStorage.setItem(SYNC_KEY,JSON.stringify({workspace:ws,config:cfg}));
   toast(t("sync_connected"),"ok"); startSync();
 }
-function disconnectSync(){ if(fbUnsub){fbUnsub();fbUnsub=null;} fbDoc=null; localStorage.removeItem(SYNC_KEY); setSyncStatus("off"); toast(t("sync_disconnected"),"ok"); }
+function disconnectSync(){ if(!isSuperAdmin())return toast(t("u_not_authorized"),"err"); if(fbUnsub){fbUnsub();fbUnsub=null;} fbDoc=null; syncReady=false; localStorage.removeItem(SYNC_KEY); setSyncStatus("off"); toast(t("sync_disconnected"),"ok"); }
 function unlockSync(){
-  modal(t("sync_pin_title"),`<div class="field"><label>${t("sync_pin_lbl")}</label><input id="sync-pin" type="password" inputmode="numeric" autocomplete="off"></div>`,
-    `<button class="btn" id="sync-pin-ok">${t("btn_confirm")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  setTimeout(()=>{ const i=$("sync-pin"); if(i)i.focus(); },50);
-  $("sync-pin-ok").onclick=()=>{ if(($("sync-pin").value||"")===SYNC_PIN){ syncUnlocked=true; closeModal(); toast(t("sync_unlocked"),"ok"); go("settings"); } else { toast(t("sync_pin_wrong"),"err"); } };
+  if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
+  syncUnlocked=true; toast(t("sync_unlocked"),"ok"); go("settings");
 }
 
 /* ===== User guide ===== */
@@ -2616,8 +2738,8 @@ const GUIDE=[
   ar:{t:"نظرة عامة على النظام",s:["سجّل الدخول باسم المستخدم وكلمة المرور (افتراضياً admin / 1234، ويمكن تغييرهما من الإعدادات).","تنقّل بين الأقسام من القائمة الجانبية: لوحة التحكم، المخزون، الاستقبال، الصرف، إعادة الطلب، الباركود، إدارة المنتجات، التقارير، تتبع التشغيلة، الإعدادات، إدارة المستخدمين.","بدّل لغة الواجهة (عربي/إنجليزي) من زر اللغة في الأعلى — تعمل كل البيانات والتقارير باللغتين.","تُحفظ البيانات تلقائياً على الجهاز، ويمكن تفعيل المزامنة بين الأجهزة من الإعدادات.","بطاقات لوحة التحكم الثمانية (الأصناف، الكمية، قريبة الانتهاء، منتهية الصلاحية، المخزون المنخفض، النافد، المرفوضة، حركات اليوم) بأيقونات ملوّنة توضّح كل مؤشر بلمحة.","الواجهة محسّنة لسهولة القراءة والوصول: أرقام ثابتة العرض في البطاقات والجداول لا تتحرك عند التحديث، تباين ألوان أوضح لعناوين القائمة الجانبية، حقول الإدخال لا تكبّر الشاشة عند اللمس على الجوال، وتُحترَم إعدادات «تقليل الحركة» من نظام التشغيل لمن يفضّل ذلك.","حركة أهدأ وأكثر طبيعية: الأزرار والبطاقات تستجيب فور الضغط عليها، النوافذ المنبثقة تظهر بحركة ظهور ناعمة بدلاً من القفزة المفاجئة، والشريط العلوي شبه شفاف يكشف المحتوى خلفه أثناء التمرير — مع دعم كامل لإعدادات «تقليل الشفافية» و«زيادة التباين» من نظام التشغيل.","دعم أوسع للوحة المفاتيح وقارئات الشاشة: كل أزرار الأيقونات (عرض، تعديل، حذف، اعتماد، استدعاء...) لها وصف مسموع واضح، النوافذ المنبثقة تحصر التنقّل بمفتاح Tab داخلها وتُعيد التركيز إلى مكانه عند الإغلاق (Esc أو ×)، وبطاقات الدليل وزر الملف الشخصي بالقائمة الجانبية تُفتح أيضاً بالإدخال (Enter/Space) لمن يتنقّل بلوحة المفاتيح فقط.","هوية بصرية مختبرية: خلفية بنقش أدوات المختبر، أسطح زجاجية فاتحة بأخضر وزارة الصحة الهادئ، قائمة جانبية فاتحة، وأيقونات مرسومة لكل بطاقة في لوحة التحكم (أخضر للمعلومات، ذهبي للتنبيه، أحمر لما يحتاج إلى إجراء).","بطاقات التنبيه في لوحة التحكم تتغير حسب حالتها: إذا كانت القيمة صفراً ظهرت باهتة (لا شيء يستدعي الانتباه)، وإذا احتوت على عدد برزت البطاقة الحمراء بنبض خفيف لتلفت النظر إلى الإجراء المطلوب.","شريط «يحتاج إلى إجراء الآن» أعلى لوحة التحكم يجمع ما يستدعي التصرف، وبطاقات المؤشرات قابلة للضغط: تفتح المخزون مباشرة مصفّىً (قريب الانتهاء/منتهي الصلاحية/منخفض/مرفوض) مع شريحة لإلغاء التصفية.","شارات عدد بجانب عناصر القائمة الجانبية، وبحث شامل بالضغط على Ctrl+K (أو ⌘K على الماك) أو زر البحث أعلى القائمة للوصول السريع إلى أي صنف أو تشغيلة أو صفحة.","مؤشر المزامنة أسفل القائمة يوضح حالة الاتصال بقاعدة البيانات، والرأس يصغر تلقائياً عند التمرير، وجدول زمني لانتهاء الصلاحية خلال الأسابيع الثلاثة عشر القادمة.","الحالات الفارغة تعرض زراً للإجراء المناسب، والأيقونات أصبحت رسومات SVG واضحة بدلاً من الرموز التعبيرية (الإيموجي)، وعلى الجوال يظهر شريط تنقل سفلي للوصول السريع."]},
   en:{t:"System overview",s:["Sign in with your username and password (default admin / 1234, changeable in Settings).","Use the side menu to move between sections: Dashboard, Inventory, Receive, Dispense, Reorder, Barcode, Products, Reports, Lot trace, Settings, Users.","Switch the interface language (Arabic/English) from the top button — all data and reports work in both.","Data is saved automatically on the device; multi-device sync can be enabled in Settings.","The 8 dashboard KPI cards (items, quantity, expiring soon, expired, low stock, out of stock, rejected, today's movements) use colored icons for at-a-glance recognition.","The interface is tuned for readability and accessibility: fixed-width numbers in cards and tables so they don't shift on update, clearer contrast on sidebar section labels, form fields that no longer zoom the page on mobile taps, and full respect for the OS-level “reduce motion” preference.","A calmer, more natural feel to the motion: buttons and cards respond the instant you press them, dialogs materialize in with a soft settle instead of an abrupt pop, and the top bar is subtly translucent so content is visible scrolling beneath it — with full support for the OS “reduce transparency” and “increase contrast” settings.","Broader keyboard and screen-reader support: every icon-only button (view, edit, delete, release, recall…) now has a clear spoken label, dialogs trap Tab navigation inside them and return focus to where you were on close (Esc or ×), and the guide cards and sidebar profile button also open with Enter/Space for keyboard-only navigation.","A lab visual identity: a subtle lab-equipment background pattern, light glass surfaces in a calmer MOH green, a light sidebar, and illustrated icons on every dashboard card (green for information, gold for warnings, red for items needing action).","Dashboard alert cards react to their state: at zero they appear dimmed (nothing needs attention); when they hold a count, red cards stand out with a gentle pulse to draw attention to the required action.","A “Needs action now” strip at the top of the dashboard gathers what requires attention, and KPI cards are clickable: they open Inventory pre-filtered (expiring/expired/low/rejected) with a chip to clear the filter.","Count badges next to sidebar items, plus a global search via Ctrl+K (⌘K on Mac) or the search button at the top of the sidebar to jump to any item, lot, or page.","A sync indicator at the bottom of the sidebar shows the database connection status, the header compacts as you scroll, and an expiry timeline charts the next 13 weeks.","Empty states offer a button for the relevant action, icons are now crisp SVG drawings instead of emoji, and on mobile a bottom navigation bar gives quick access."]}},
  {ic:svgIcon("receive",22),cls:"g-green",
-  ar:{t:"استقبال المحاليل والفحص",s:["للأصناف المعتمدة: استخدم «إضافة من القائمة المعتمدة» ← اختر المجموعة ثم الصنف، وأدخل عدد الكتات/العلب فتُحسب الكمية تلقائياً. أو أدخل الكود يدوياً فتُعبّأ بياناته تلقائياً.","أدخل رقم التشغيلة وتاريخ الانتهاء والكمية، واختر المورّد (من الموردين المعتمدين)، والمختبر المستلِم، ونتيجة الفحص (مقبول/مرفوض).","التشغيلة المرفوضة لا تُحتسب ولا تُصرف. فعّل خيار «يتطلب فحص QC» إن كانت تحتاج إلى اعتماد الجودة قبل الاستخدام — فتُحجَز ولا يمكن صرفها حتى تُعتمد.","احفظ الاستلام (مع إمكانية طباعة الباركود)."]},
-  en:{t:"Receiving & inspection",s:["For approved items use “Add from the approved list” ← pick group then item, enter the number of kits/boxes (quantity auto-calculated). Or type the code manually to auto-fill.","Enter lot number, expiry, and quantity; choose the supplier (from approved suppliers), the receiving lab, and the inspection result (Accepted/Rejected).","Rejected lots are excluded and cannot be dispensed. Tick “Requires QC” if the lot needs quality release before use — it is quarantined and cannot be dispensed until released.","Save the receipt (you can print the barcode)."]}},
+  ar:{t:"استقبال المحاليل والفحص",s:["لا يُقبل استلام تشغيلة تاريخ انتهائها في الماضي (في الاستقبال وإضافة التشغيلة والاستيراد).","للأصناف المعتمدة: استخدم «إضافة من القائمة المعتمدة» ← اختر المجموعة ثم الصنف، وأدخل عدد الكتات/العلب فتُحسب الكمية تلقائياً. أو أدخل الكود يدوياً فتُعبّأ بياناته تلقائياً.","أدخل رقم التشغيلة وتاريخ الانتهاء والكمية، واختر المورّد (من الموردين المعتمدين)، والمختبر المستلِم، ونتيجة الفحص (مقبول/مرفوض).","التشغيلة المرفوضة لا تُحتسب ولا تُصرف. فعّل خيار «يتطلب فحص QC» إن كانت تحتاج إلى اعتماد الجودة قبل الاستخدام — فتُحجَز ولا يمكن صرفها حتى تُعتمد.","احفظ الاستلام (مع إمكانية طباعة الباركود)."]},
+  en:{t:"Receiving & inspection",s:["A lot whose expiry date is in the past cannot be received (Receive, Add lot and Import).","For approved items use “Add from the approved list” ← pick group then item, enter the number of kits/boxes (quantity auto-calculated). Or type the code manually to auto-fill.","Enter lot number, expiry, and quantity; choose the supplier (from approved suppliers), the receiving lab, and the inspection result (Accepted/Rejected).","Rejected lots are excluded and cannot be dispensed. Tick “Requires QC” if the lot needs quality release before use — it is quarantined and cannot be dispensed until released.","Save the receipt (you can print the barcode)."]}},
  {ic:svgIcon("clipboard",22),cls:"g-orange",
   ar:{t:"القوائم المعتمدة في الاستقبال",s:["قائمة التصنيف (٩): ١- محاليل، ٢- كروت، ٣- كنترولات، ٤- أكياس، ٥- اكسسوارات، ٦- مستلزمات تبرع، ٧- مستلزمات سحب، ٨- معقمات ومطهرات، ٩- أخرى.","قائمة الوحدة (٩): ١- كرتون، ٢- اختبار، ٣- زجاجة، ٤- علبة، ٥- طقم، ٦- أنبوب، ٧- قطعة، ٨- كيس، ٩- أخرى.","قائمة المختبر المستلِم (١٠): ١- وحدة التبرع، ٢- وحدة فصل أكياس الدم، ٣- وحدة مختبر الفيروسات، ٤- وحدة فحص الملاريا، ٥- وحدة النات، ٦- وحدة تجميع الصفائح، ٧- وحدة الجينوتايب، ٨- وحدة فصائل الدم وفحص الأنيميا المنجلية، ٩- وحدة المناعة الدموية، ١٠- المستودع.","تظهر هذه القوائم في شاشة الاستقبال (التصنيف/الوحدة/المختبر)، ويمكن للمدير إضافة مختبرات خاصة من «الإعدادات»."]},
   en:{t:"Approved lists in Receiving",s:["Classification list (9): 1- Reagent, 2- Cards, 3- QC, 4- Bags, 5- Accessories, 6- Donation supplies, 7- Blood collection supplies, 8- Disinfectants & Sanitizers, 9- Others.","Unit list (9): 1- Box, 2- Test, 3- Vial, 4- Pack, 5- Set, 6- Tube, 7- Piece, 8- Bag, 9- Other.","Receiving lab list (10): 1- Donation unit, 2- Component unit, 3- Virology unit, 4- Malaria test unit, 5- NAT unit, 6- Platelet pooling unit, 7- Genotype unit, 8- Blood Grouping & Sickle cell screening unit, 9- Immunohematology unit, 10- Store.","These lists appear on the Receive screen (classification/unit/lab); an admin can add custom labs from Settings."]}},
@@ -2628,8 +2750,8 @@ const GUIDE=[
   ar:{t:"إدارة المنتجات والقائمة المعتمدة",s:["افتح «إدارة المنتجات» لتعريف الأصناف وتعديلها وحذفها (الكود، الاسم، الشركة، التصنيف، الوحدة، الحد الأدنى، ورقم نشرة الاستخدام IFU).","في لوحة «القائمة المعتمدة» تظهر كل الأصناف المعتمدة مجمّعة حسب المجموعة.","لإضافة صنف جديد إلى القائمة المعتمدة اضغط «+ إضافة صنف» ← اختر المجموعة وأدخل الاسم ونوع العبوة والوحدة والكمية لكل عبوة.","تظهر الأصناف المُضافة بلون مميّز مع زر حذف (×)، وتصبح متاحة فوراً ضمن «إضافة من القائمة المعتمدة» في شاشة الاستقبال."]},
   en:{t:"Products & approved list",s:["Open “Product management” to define, edit, and delete items (code, name, manufacturer, classification, unit, minimum, and IFU reference).","The “Approved list” panel shows all approved items grouped by group.","To add a new item to the approved list, click “+ Add item” ← choose the group and enter the name, pack type, unit, and quantity per pack.","Added items appear in a distinct color with a delete (×) button and become available immediately under “Add from the approved list” on the Receive screen."]}},
  {ic:svgIcon("movement",22),cls:"g-cyan",
-  ar:{t:"الصرف من المخزون",s:["افتح «صرف وإخراج» ثم اختر المجموعة (مثل Grifols/IH 1000/الملاريا) لتصفية قائمة الأصناف — كما في الاستقبال تماماً — ثم اختر الصنف من القائمة المُصفّاة؛ يظهر المتاح والتشغيلات حسب الأقرب انتهاءً (FIFO). التشغيلات المحجوزة (تحت فحص QC أو مستدعاة) لا تظهر للصرف.","أدخل الكمية المطلوبة واختر المختبر المستلِم. للأصناف التي لها تحويل كت/عبوة (مثل كواشف Alinity — 1 كت = 500 اختبار، أو REVEOS BAG — 1 علبة = 18 كيساً)، يظهر تنبيه أصفر وحقل إضافي «عدد الكتات/العلب» — اكتب فيه عدد الكتات أو العلب المصروفة (مثلاً 2) وسيُحسب لك تلقائياً إجمالي الكمية بوحدة الاختبار/الكيس ويُملأ حقل الكمية المصروفة تلقائياً؛ يمكنك أيضاً تعديل الكمية يدوياً بعد ذلك إن لزم — الخصم من الرصيد يتم دائماً بوحدة الاختبار/الكيس وليس بعدد الكتات.","تظهر نافذة تأكيد بتوزيع الصرف وتنبيهات: وجود تشغيلة أقدم/منتهية الصلاحية، أو فتح تشغيلة جديدة لأول مرة. أكّد فتُسجَّل الحركة.","الكواشف والكروت ضمن قائمة Lot-to-Lot: يُطبع تلقائياً «نموذج التحقق من التشغيلة» فقط عند فتح تشغيلة جديدة لأول مرة (وليس مع كل عملية صرف من نفس التشغيلة الجارية) — حسب سياسة المختبرات. يشمل النموذج التاريخ (إنجليزي)، الطريقة (Method)، جدول مقارنة اللوت القديم والجديد (Positive/Negative/Reactive/Non-Reactive وفصائل الدم A/B/AB/O موجب وسالب)، والتشغيلة المصروفة والقسم المستلِم، وحقول VERSION (مُعبّأ تلقائياً بـ 1) وDOCUMENT No. (مُعبّأ تلقائياً بـ DCBB-073-V1 حسب متطلب الجودة QC) قابلة للتعديل عند الحاجة، وحقل اسم «Done by» فارغاً يُعبّأ يدوياً (لا تُملأ تلقائياً باسم المستخدم المسجّل دخوله)، إضافةً إلى حقول اسم Q.M Coordinator وB.B Medical Director."]},
-  en:{t:"Dispensing (FIFO)",s:["Open “Dispense”, then pick the group (e.g. Grifols/IH 1000/Malaria) to filter the item list — same as on Receive — then select the item from the filtered list; available stock and earliest-expiring lots (FIFO) appear. Quarantined lots (QC pending or recalled) are hidden from dispensing.","Enter the required quantity and choose the receiving lab. For items with a kit/pack conversion (e.g. Alinity reagents — 1 kit = 500 tests, or REVEOS BAG — 1 box = 18 bags), a yellow reminder appears along with an extra “Number of kits/boxes” field — enter how many kits or boxes were dispensed (e.g. 2) and the total in test/bag units is calculated automatically and filled into the quantity field; you can still edit the quantity manually afterward if needed — stock is always deducted in test/bag units, never in kit count.","A confirmation dialog shows the allocation with alerts: an older/expired lot, or opening a new lot for the first time. Confirm to log the movement.","Reagents & cards on the Lot-to-Lot list: a “Lot-to-Lot Verification Form” prints automatically only when a new lot is opened for the first time (not on every dispense of an already-in-use lot) — per standard lab policy. It includes the date (English), Method, an old-vs-new lot comparison table (Positive/Negative/Reactive/Non-Reactive plus A/B/AB/O positive & negative blood groups), the issued lot, receiving department, VERSION / DOCUMENT No. fields pre-filled (1 / DCBB-073-V1 per QC requirement, still editable), and a blank “Done by” name field to fill in manually (not auto-filled with the logged-in user), alongside Q.M Coordinator / B.B Medical Director name fields."]}},
+  ar:{t:"الصرف من المخزون",s:["التشغيلات المنتهية الصلاحية تُستبعد من الصرف تلقائياً ويظهر تنبيه بكميتها — أتلفها من «المخزون». كل حركة صرف تحفظ تفصيل الكمية المأخوذة من كل تشغيلة، فيصبح التتبع والاستدعاء دقيقين.","افتح «صرف وإخراج» ثم اختر المجموعة (مثل Grifols/IH 1000/الملاريا) لتصفية قائمة الأصناف — كما في الاستقبال تماماً — ثم اختر الصنف من القائمة المُصفّاة؛ يظهر المتاح والتشغيلات حسب الأقرب انتهاءً (FIFO). التشغيلات المحجوزة (تحت فحص QC أو مستدعاة) لا تظهر للصرف.","أدخل الكمية المطلوبة واختر المختبر المستلِم. للأصناف التي لها تحويل كت/عبوة (مثل كواشف Alinity — 1 كت = 500 اختبار، أو REVEOS BAG — 1 علبة = 18 كيساً)، يظهر تنبيه أصفر وحقل إضافي «عدد الكتات/العلب» — اكتب فيه عدد الكتات أو العلب المصروفة (مثلاً 2) وسيُحسب لك تلقائياً إجمالي الكمية بوحدة الاختبار/الكيس ويُملأ حقل الكمية المصروفة تلقائياً؛ يمكنك أيضاً تعديل الكمية يدوياً بعد ذلك إن لزم — الخصم من الرصيد يتم دائماً بوحدة الاختبار/الكيس وليس بعدد الكتات.","تظهر نافذة تأكيد بتوزيع الصرف وتنبيهات: وجود تشغيلة أقدم/منتهية الصلاحية، أو فتح تشغيلة جديدة لأول مرة. أكّد فتُسجَّل الحركة.","الكواشف والكروت ضمن قائمة Lot-to-Lot: يُطبع تلقائياً «نموذج التحقق من التشغيلة» فقط عند فتح تشغيلة جديدة لأول مرة (وليس مع كل عملية صرف من نفس التشغيلة الجارية) — حسب سياسة المختبرات. يشمل النموذج التاريخ (إنجليزي)، الطريقة (Method)، جدول مقارنة اللوت القديم والجديد (Positive/Negative/Reactive/Non-Reactive وفصائل الدم A/B/AB/O موجب وسالب)، والتشغيلة المصروفة والقسم المستلِم، وحقول VERSION (مُعبّأ تلقائياً بـ 1) وDOCUMENT No. (مُعبّأ تلقائياً بـ DCBB-073-V1 حسب متطلب الجودة QC) قابلة للتعديل عند الحاجة، وحقل اسم «Done by» فارغاً يُعبّأ يدوياً (لا تُملأ تلقائياً باسم المستخدم المسجّل دخوله)، إضافةً إلى حقول اسم Q.M Coordinator وB.B Medical Director."]},
+  en:{t:"Dispensing (FIFO)",s:["Expired lots are excluded from dispensing automatically, with an alert showing their quantity — dispose them from Inventory. Each dispense records the quantity taken from each lot, so trace and recall figures are exact.","Open “Dispense”, then pick the group (e.g. Grifols/IH 1000/Malaria) to filter the item list — same as on Receive — then select the item from the filtered list; available stock and earliest-expiring lots (FIFO) appear. Quarantined lots (QC pending or recalled) are hidden from dispensing.","Enter the required quantity and choose the receiving lab. For items with a kit/pack conversion (e.g. Alinity reagents — 1 kit = 500 tests, or REVEOS BAG — 1 box = 18 bags), a yellow reminder appears along with an extra “Number of kits/boxes” field — enter how many kits or boxes were dispensed (e.g. 2) and the total in test/bag units is calculated automatically and filled into the quantity field; you can still edit the quantity manually afterward if needed — stock is always deducted in test/bag units, never in kit count.","A confirmation dialog shows the allocation with alerts: an older/expired lot, or opening a new lot for the first time. Confirm to log the movement.","Reagents & cards on the Lot-to-Lot list: a “Lot-to-Lot Verification Form” prints automatically only when a new lot is opened for the first time (not on every dispense of an already-in-use lot) — per standard lab policy. It includes the date (English), Method, an old-vs-new lot comparison table (Positive/Negative/Reactive/Non-Reactive plus A/B/AB/O positive & negative blood groups), the issued lot, receiving department, VERSION / DOCUMENT No. fields pre-filled (1 / DCBB-073-V1 per QC requirement, still editable), and a blank “Done by” name field to fill in manually (not auto-filled with the logged-in user), alongside Q.M Coordinator / B.B Medical Director name fields."]}},
  {ic:svgIcon("reorder",22),cls:"g-green",
   ar:{t:"إعادة الطلب والتموين",s:["افتح «إعادة الطلب» — يجمع تلقائياً الأصناف التي تحتاج إلى طلب شراء.","تظهر بثلاث حالات: «نفد» (المتاح صفر)، و«تحت الحد الأدنى/قريب منه»، و«قريب من انتهاء الصلاحية» (تشغيلة قاربت انتهاء صلاحيتها — لطلب بديل قبل انتهائها).","تظهر الكمية المقترحة وآخر مورّد. اضغط «تسجيل الطلب» لتتبّع ما طُلب، أو «تصدير طلب الشراء» للطباعة/Excel."]},
   en:{t:"Reorder & replenishment",s:["Open “Reorder” — it automatically gathers items that need a purchase order.","Three statuses: “Out” (zero available), “Below/Approaching minimum”, and “Near expiry” (a lot close to expiring — order a replacement before it expires).","Suggested quantity and last supplier are shown. Click “Mark as ordered” to track, or “Export purchase request” to print/Excel."]}},
@@ -2640,14 +2762,14 @@ const GUIDE=[
   ar:{t:"الباركود: طباعة ومسح",s:["اطبع الملصقات: «طباعة الباركود» ← اختر صنفاً أو أدخل الكود، عدّل الاسم/التشغيلة/الانتهاء (Code 39) وعدد النسخ. يعمل دون اتصال.","يُجهَّز الملصق كاملاً (الاسم والتشغيلة والانتهاء والباركود والكود) صورةً عالية الدقة بمقاس الملصق (عرض × ارتفاع بالمليمتر)، فيُطبع بالشكل نفسه على أي متصفح أو طابعة (Zebra أو Citrix)، ويُختصر اسم الصنف الطويل في سطرين. يُفضَّل إلغاء خيار «الرأس والتذييل» (Headers and footers) في نافذة الطباعة.","للمسح السريع: اضغط زر «📷 مسح» في الأعلى — امسح بماسح USB/بلوتوث أو بالكاميرا (حيث تُدعم) أو أدخل الكود يدوياً ثم Enter.","بعد المسح ينتقل النظام مباشرة إلى الصنف مع أزرار سريعة: عرض في المخزون، استقبال، أو صرف."]},
   en:{t:"Barcode: print & scan",s:["Print labels: “Barcode printing” ← pick an item or enter the code, adjust name/lot/expiry (Code 39) and copies. Works offline.","The whole label (name, lot, expiry, barcode and code) is rendered as one high-resolution image at the label size (width × height in mm), so it prints identically on any browser or printer (Zebra or Citrix), with long item names trimmed to two lines. Turn off “Headers and footers” in the print dialog for best results.","Quick scan: press the “📷 Scan” button at the top — scan with a USB/Bluetooth reader or the camera (where supported), or type the code and press Enter.","After scanning it jumps straight to the item with quick actions: view in inventory, receive, or dispense."]}},
  {ic:svgIcon("reports",22),cls:"g-pink",
-  ar:{t:"التقارير والتصدير",s:["افتح «التقارير» لرؤية التشغيلات المنتهية/القريبة والأكثر استهلاكاً، وتقرير الفترة وتقرير الموظفين.","صدّر أي تقرير بصيغة Excel/CSV: المخزون، الحركات، الانتهاء، الاستهلاك، استهلاك المختبرات، الإتلاف، الاستدعاء، الفترة، الموظفين.","استخدم «طباعة الصفحة» لطباعة تقرير جاهز."]},
-  en:{t:"Reports & export",s:["Open “Reports” to see expired/near-expiry lots, most-consumed items, plus the period and employee reports.","Export any report as Excel/CSV: inventory, movements, expiry, consumption, lab usage, disposal, recall, period, employees.","Use “Print page” to print a ready report."]}},
+  ar:{t:"التقارير والتصدير",s:["الاستيراد: التواريخ المقبولة YYYY-MM-DD أو DD/MM/YYYY أو تاريخ Excel؛ الصفوف الناقصة أو بتاريخ غير صالح أو منتهية تُعرض مع السبب ولا تُستورد؛ يُنبَّه إذا استُورد الملف نفسه سابقاً؛ ملفات CSV العربية بترميز Windows تُقرأ تلقائياً.","افتح «التقارير» لرؤية التشغيلات المنتهية/القريبة والأكثر استهلاكاً، وتقرير الفترة وتقرير الموظفين.","صدّر أي تقرير بصيغة Excel/CSV: المخزون، الحركات، الانتهاء، الاستهلاك، استهلاك المختبرات، الإتلاف، الاستدعاء، الفترة، الموظفين.","استخدم «طباعة الصفحة» لطباعة تقرير جاهز."]},
+  en:{t:"Reports & export",s:["Import: accepted dates are YYYY-MM-DD, DD/MM/YYYY or an Excel date; rows that are incomplete, have an invalid date or are expired are listed with the reason and skipped; you are warned if the same file was imported before; Arabic CSV files saved with Windows encoding are read automatically.","Open “Reports” to see expired/near-expiry lots, most-consumed items, plus the period and employee reports.","Export any report as Excel/CSV: inventory, movements, expiry, consumption, lab usage, disposal, recall, period, employees.","Use “Print page” to print a ready report."]}},
  {ic:svgIcon("settings",22),cls:"g-orange",
-  ar:{t:"الإعدادات والمزامنة بين الأجهزة",s:["من «الإعدادات» غيّر كلمة مرورك وأيام التنبيه قبل الانتهاء، وأضف مختبرات خاصة تظهر في الاستقبال والصرف.","أضف «الموردين المعتمدين» (اسم/تواصل/تسجيل SFDA/الحالة) — وتظهر في حقل المورّد بصفحة الاستقبال.","للمدير: النسخ الاحتياطي والاستعادة، و«تصفير المخزون» (يحتفظ بالأصناف والقوائم ويصفّر الكميات، مع تنزيل نسخة احتياطية أولاً).","لتفعيل المزامنة بين الأجهزة: أنشئ مشروع Firebase وفعّل Firestore، والصق إعداد firebaseConfig مع معرّف مساحة موحّد على كل الأجهزة."]},
-  en:{t:"Settings & multi-device sync",s:["In “Settings” change your password and alert days, and add custom labs shown in receive/dispense.","Add “Approved suppliers” (name/contact/SFDA reg/status) — they appear in the supplier field on Receiving.","For admins: backup & restore, and “Zero inventory” (keeps items and lists, resets quantities, downloading a backup first).","To enable multi-device sync: create a Firebase project, enable Firestore, and paste the firebaseConfig with one shared Workspace ID on every device."]}},
+  ar:{t:"الإعدادات والمزامنة بين الأجهزة",s:["المزامنة آمنة من التعارض: إذا حفظ جهازان في الوقت نفسه تُدمج التغييرات (والكميات تُجمع كفروق) بدل أن يمسح أحدهما الآخر. دون اتصال تُحفظ التغييرات محلياً وتُرفع تلقائياً عند عودة الاتصال، ولا يرفع جهاز جديد شيئاً قبل قراءة بيانات السحابة. إذا وصلت تحديثات وأنت تكتب نموذجاً فلن يُمسح ما كتبته.","المدير العام فقط: النسخ الاحتياطي والاستعادة والمسح والتصفير (تُنزَّل نسخة احتياطية تلقائياً قبل كل منها)، وإدارة إعدادات المزامنة، و«سجل التدقيق» الذي يسجل الدخول وتغييرات المستخدمين والصلاحيات والإعدادات وحذف الأصناف والتشغيلات.","من «الإعدادات» غيّر كلمة مرورك وأيام التنبيه قبل الانتهاء، وأضف مختبرات خاصة تظهر في الاستقبال والصرف.","أضف «الموردين المعتمدين» (اسم/تواصل/تسجيل SFDA/الحالة) — وتظهر في حقل المورّد بصفحة الاستقبال.","للمدير: النسخ الاحتياطي والاستعادة، و«تصفير المخزون» (يحتفظ بالأصناف والقوائم ويصفّر الكميات، مع تنزيل نسخة احتياطية أولاً).","لتفعيل المزامنة بين الأجهزة: أنشئ مشروع Firebase وفعّل Firestore، والصق إعداد firebaseConfig مع معرّف مساحة موحّد على كل الأجهزة."]},
+  en:{t:"Settings & multi-device sync",s:["Sync is conflict-safe: if two devices save at the same time their changes are merged (quantities combined as differences) instead of one overwriting the other. Offline changes are kept locally and uploaded when back online, and a new device uploads nothing before reading the cloud data. Updates that arrive while you are filling a form will not erase it.","Super admin only: backup, restore, wipe and zero stock (an automatic backup is downloaded before each), sync settings, and the “Audit log” recording sign-ins, user/permission/settings changes and item/lot deletions.","In “Settings” change your password and alert days, and add custom labs shown in receive/dispense.","Add “Approved suppliers” (name/contact/SFDA reg/status) — they appear in the supplier field on Receiving.","For admins: backup & restore, and “Zero inventory” (keeps items and lists, resets quantities, downloading a backup first).","To enable multi-device sync: create a Firebase project, enable Firestore, and paste the firebaseConfig with one shared Workspace ID on every device."]}},
  {ic:svgIcon("users",22),cls:"g-pink",
-  ar:{t:"إدارة المستخدمين (للمدير العام)",s:["من «إدارة المستخدمين» (تظهر للمدير العام فقط) أضف حساباً جديداً باسم مستخدم وكلمة مرور وصلاحية.","عند الإضافة، اختر من قائمة الصفحات (لوحة التحكم، استقبال المحاليل، المخزون، حركة المخزون، إعادة الطلب...) الصفحات التي يُسمح لهذا الحساب برؤيتها فقط.","الحساب الأساسي للنظام هو «مدير عام» بصلاحية كاملة على كل الصفحات وإدارة المستخدمين، ولا يمكن تقييده أو حذفه.","لأي حساب «مستخدم» أو «مدير» يمكن للمدير العام لاحقاً تعديل الصفحات المتاحة له بزر 🛡️، أو تغيير اسمه (✏️) أو كلمة مروره (🔑) أو حذفه — واسم المستخدم يجب أن يكون فريداً."]},
-  en:{t:"User management (super admin)",s:["In “User management” (visible to the super admin only) add a new account with a username, password, and role.","When adding an account, choose from the page list (Dashboard, Receive solutions, Inventory, Stock movement, Reorder…) which pages that account is allowed to see.","The system's primary account is “Super Admin”, with full access to every page and to user management — it can't be restricted or deleted.","For any “User” or “Admin” account, the super admin can later edit its available pages (🛡️ button), rename it (✏️), change its password (🔑), or delete it — usernames must stay unique."]}},
+  ar:{t:"إدارة المستخدمين (للمدير العام)",s:["من «إدارة المستخدمين» (تظهر للمدير العام فقط) أضف حساباً جديداً باسم مستخدم وكلمة مرور وصلاحية.","عند الإضافة، اختر من قائمة الصفحات (لوحة التحكم، استقبال المحاليل، المخزون، حركة المخزون، إعادة الطلب...) الصفحات التي يُسمح لهذا الحساب برؤيتها فقط.","الحساب الأساسي للنظام هو «مدير عام» بصلاحية كاملة على كل الصفحات وإدارة المستخدمين، ولا يمكن تقييده أو حذفه.","لأي حساب «مستخدم» أو «مدير» يمكن للمدير العام لاحقاً تعديل الصفحات المتاحة له بزر 🛡️، أو تغيير اسمه (✏️) أو كلمة مروره (🔑) أو حذفه — واسم المستخدم يجب أن يكون فريداً.","لإيقاف حساب مؤقتاً دون حذفه اضغط ⛔ «تعطيل الحساب» وأكّد: تظهر حالته «معطّل» في عمود الحالة ولا يستطيع تسجيل الدخول (ويُسجَّل خروجه فوراً إن كان متصلاً)، وتبقى حركاته وسجله محفوظة. لإعادته اضغط ✅ «تفعيل الحساب». لا يمكن تعطيل المدير العام أو حسابك الحالي."]},
+  en:{t:"User management (super admin)",s:["In “User management” (visible to the super admin only) add a new account with a username, password, and role.","When adding an account, choose from the page list (Dashboard, Receive solutions, Inventory, Stock movement, Reorder…) which pages that account is allowed to see.","The system's primary account is “Super Admin”, with full access to every page and to user management — it can't be restricted or deleted.","For any “User” or “Admin” account, the super admin can later edit its available pages (🛡️ button), rename it (✏️), change its password (🔑), or delete it — usernames must stay unique.","To suspend an account without deleting it, press ⛔ “Disable account” and confirm: its status shows “Disabled”, it can't sign in (and is signed out right away if online), and its history is kept. Press ✅ “Enable account” to restore it. The super admin and your own account can't be disabled."]}},
 ];
 function openGuide(){
   const body=`<p class="guide-intro">${esc(t("guide_intro"))}</p>`+GUIDE.map((g,i)=>{const G=LANG==="en"?g.en:g.ar;
@@ -2665,7 +2787,7 @@ return {init,login,logout,go,toggleSide,toggleLang,closeModal,
   toggleLots,editItem,delItem,addLot,adjustLot,delLot,disposeLot,releaseQC,recallLot,
   exportCSV,setRepRange,setRepEmp,repPreset,saveSettings,addLab,delLab,backup,restore,reseed,wipe,zeroStock,toggleOrder,doTrace,
   addSupplier,delSupplier,
-  addUser,setRole,editPerms,resetUserPass,renameUser,delUser,
+  addUser,setRole,editPerms,resetUserPass,renameUser,toggleUserDisabled,delUser,
   addProduct,addCatItem,delCatItem,importTemplate,importFile,importRows,toggleCollapse,
   connectSync,disconnectSync,unlockSync,openGuide,guideToggle,uxGo,uxClearFilter,openSearch};
 })();
