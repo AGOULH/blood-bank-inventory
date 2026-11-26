@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Hasan Alagoul - حسن العاقول">
-<title>إدارة مخزون المحاليل الطبية</title>
+<title>نظام إدارة المخزون</title>
 <style>
   :root{
     --crimson:#127a3e; --crimson-dark:#0c5e30; --crimson-soft:#e7f4ec;
@@ -468,7 +468,7 @@
   <div class="login-card">
     <button class="lang-pill" data-i18n-lang onclick="App.toggleLang()">English</button>
     <div class="login-logo"><img src="moh-logo.png" alt="وزارة الصحة - Ministry of Health" class="moh-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="moh-lock" style="display:none"><span class="moh-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M32 58 V31"/><path d="M32 31 C25 27 19 27 14 31"/><path d="M32 31 C39 27 45 27 50 31"/><path d="M32 31 C27 24 22 21 17 19"/><path d="M32 31 C37 24 42 21 47 19"/><path d="M32 31 C31 23 31 17 32 12"/></svg></span><span class="moh-words"><b>وزارة الصحة</b><i>Ministry of Health</i></span></span></div>
-    <p class="login-sys" data-i18n="sys_name">نظام إدارة مخزون المحاليل الطبية</p>
+    <p class="login-sys" data-i18n="sys_name">نظام إدارة المخزون</p>
     <p class="login-min" data-i18n="credit_line">فكرة وإعداد: حسن العاقول</p>
     <div class="field"><label data-i18n="login_user">اسم المستخدم</label><input id="lg-user" autocomplete="username" data-i18n-ph="login_user"></div>
     <div class="field"><label data-i18n="login_pass">كلمة المرور</label><input id="lg-pass" type="password" autocomplete="current-password" data-i18n-ph="login_pass"></div>
@@ -479,7 +479,7 @@
 
 <div id="app">
   <div class="topbar">
-    <h1 class="sr-only" data-i18n="app_title">إدارة مخزون المحاليل الطبية</h1>
+    <h1 class="sr-only" data-i18n="app_title">نظام إدارة المخزون</h1>
     <button class="menu-toggle" onclick="App.toggleSide()" aria-label="فتح القائمة الجانبية" data-i18n-aria="menu_toggle_label">☰</button>
     <div class="top-logo"><img src="moh-logo.png" alt=""></div>
     <div class="spacer"></div>
@@ -514,10 +514,10 @@ ar:{
  ux_exp_l_exp:"منتهية الصلاحية", ux_exp_l_warn:"ضمن مدة التنبيه", ux_exp_l_ok:"بعد مدة التنبيه",
  ux_empty_disp_t:"لا توجد عمليات صرف بعد", ux_empty_disp_s:"سجّل أول عملية صرف لتظهر هنا الأصناف الأكثر استهلاكاً", ux_empty_disp_b:"تسجيل صرف",
  ux_more:"المزيد", ux_kpi_open:"اضغط لعرض التفاصيل", ux_scan:"مسح",
- app_title:"إدارة مخزون المحاليل الطبية", org:"بنك الدم المركزي بالدمام", menu_toggle_label:"فتح القائمة الجانبية",
+ app_title:"نظام إدارة المخزون", org:"بنك الدم المركزي بالدمام", menu_toggle_label:"فتح القائمة الجانبية",
  login_user:"اسم المستخدم", login_pass:"كلمة المرور", login_btn:"تسجيل الدخول",
  login_err:"اسم المستخدم أو كلمة المرور غير صحيحة", logout:"خروج",
- sys_name:"نظام إدارة مخزون المحاليل الطبية",
+ sys_name:"نظام إدارة المخزون",
  ministry_line:"وزارة الصحة — المملكة العربية السعودية", credit_line:"فكرة وإعداد: حسن العاقول", guide_btn:"دليل المستخدم", guide_title:"دليل استخدام النظام",
  guide_intro:"مرحباً بك في نظام بنك الدم المركزي بالدمام. اختر القسم الذي تريد معرفة المزيد عنه:", steps_word:"خطوات",
  cat_title:"إضافة من القائمة المعتمدة", cat_group:"المجموعة", cat_pick_group:"— اختر المجموعة —",
@@ -690,10 +690,10 @@ en:{
  ux_exp_l_exp:"Expired", ux_exp_l_warn:"Within alert window", ux_exp_l_ok:"After alert window",
  ux_empty_disp_t:"No dispensing yet", ux_empty_disp_s:"Record the first dispense to see the most-consumed items here", ux_empty_disp_b:"Record dispense",
  ux_more:"More", ux_kpi_open:"Click for details", ux_scan:"Scan",
- app_title:"Medical Solutions Inventory", org:"Central Blood Bank — Dammam", menu_toggle_label:"Open side menu",
+ app_title:"Inventory Management System", org:"Central Blood Bank — Dammam", menu_toggle_label:"Open side menu",
  login_user:"Username", login_pass:"Password", login_btn:"Sign in",
  login_err:"Invalid username or password", logout:"Logout",
- sys_name:"Medical Solutions Inventory System",
+ sys_name:"Inventory Management System",
  ministry_line:"Ministry of Health — Kingdom of Saudi Arabia", credit_line:"Idea & Preparation: Hasan Alagoul", guide_btn:"User guide", guide_title:"System user guide",
  guide_intro:"Welcome to the Central Blood Bank – Dammam system. Choose a section to learn more:", steps_word:"steps",
  cat_title:"Add from the approved list", cat_group:"Group", cat_pick_group:"— Select group —",
