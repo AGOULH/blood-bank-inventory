@@ -782,6 +782,9 @@
   .wa-bubble::after{content:"✓✓";position:absolute;bottom:3px;left:8px;font-size:10px;color:#53bdeb}
   .wa-bubble .v{background:#fff3b0;border-radius:3px}
   .wa-bubble .miss{background:#ffd6d6;border-radius:3px}
+  .wa-bubble-img{display:block;max-width:100%;max-height:320px;border-radius:8px;margin:0 0 6px}
+  .wa-img-box{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--wa-line2);border-radius:10px;padding:10px}
+  .wa-img-box img{max-width:240px;max-height:200px;border-radius:8px;object-fit:contain;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 
   /* قائمة جهات الاتصال */
   .wa-prog{margin-top:16px} .wa-prog .l{display:flex;justify-content:space-between;font-size:12px;color:var(--wa-mut2);margin-bottom:6px}
@@ -3058,9 +3061,9 @@ function waElig(c){if(!c.ld)return "unknown";return (Date.now()-new Date(c.ld+"T
 function waToday(){return ((WA.set.daily||{})[dkey(new Date())])||0;}
 function waTpls(){
   const ov=WA.tplOv;
-  const defs=WA_TPL_DEF.map(t=>ov[t.id]&&ov[t.id].content!=null?{...t,content:ov[t.id].content,modified:true}:t);
+  const defs=WA_TPL_DEF.map(t=>{const o=ov[t.id]||{},x=o.content!=null?{...t,content:o.content,modified:true}:{...t};if(o.img)x.img=o.img;return x;});
   const custom=Object.entries(ov).filter(([id])=>!WA_TPL_DEF.some(t=>t.id===id))
-    .map(([id,v])=>({id,title:v.title||"رسالة",content:v.content||"",kind:"مخصصة",at:v.at||0,isDefault:false})).sort((a,b)=>a.at-b.at);
+    .map(([id,v])=>({id,title:v.title||"رسالة",content:v.content||"",img:v.img||"",kind:"مخصصة",at:v.at||0,isDefault:false})).sort((a,b)=>a.at-b.at);
   return [...defs,...custom];
 }
 function waCurTpl(){const T=waTpls();return T.find(t=>t.id===WA.tplId)||T[0];}
@@ -3195,6 +3198,14 @@ function waTabMessages(){
         <button class="wa-btn out" id="wa-tpl-revert" onclick="waTplRevert()" disabled data-testid="wa-template-revert">↩ تراجع عن التعديل</button>
         <span class="wa-hint" id="wa-tpl-saved" aria-live="polite" data-testid="wa-template-status"></span>
       </div>
+      <div class="wa-img-box" data-testid="wa-template-image">
+        ${cur.img?`<img src="${cur.img}" alt="صورة مرفقة بالرسالة">`:`<span class="wa-hint">🖼️ لا توجد صورة مرفقة بهذه الرسالة</span>`}
+        <div class="wa-row">
+          <label class="wa-btn out" style="cursor:pointer">🖼️ ${cur.img?"تغيير الصورة":"إرفاق صورة"}<input type="file" accept="image/*" hidden onchange="waTplImgPick(this.files[0]);this.value=''" data-testid="wa-template-image-input"></label>
+          ${cur.img?`<button class="wa-btn danger-out" onclick="waTplImgDel()" data-testid="wa-template-image-delete">${waI("trash")}إزالة الصورة</button>`:""}
+        </div>
+        <p class="wa-hint">الصورة تُحفظ مع الرسالة فوراً وتُرسل مع النص: في الجوال تُشارك الصورة والنص معاً إلى واتساب (اختر المتبرع من قائمة المشاركة)، وفي الكمبيوتر تُنسخ الصورة تلقائياً — الصقها في المحادثة بـ Ctrl+V (⌘+V) ويصبح النص تعليقاً عليها ثم اضغط إرسال.</p>
+      </div>
       <div class="wa-row">${WA_VARS.map(v=>`<button class="wa-var" onclick="waInsVar('${v}')" data-testid="wa-var-${v}">{${v}}</button>`).join("")}</div>
       <p class="wa-hint">التعديل لا يُحفظ إلا بزر «حفظ التعديل»، والإرسال يستخدم آخر نص محفوظ. «تراجع» يعيد النص كما كان قبل تعديلك${cur.isDefault?"، و«استعادة النص الأصلي» يعيد نص الرسالة الأصلي من الموقع القديم":""}. انقر متغيراً لإدراجه عند المؤشر. صيغ النسخة القديمة <code>{اسم}</code> و <code>{فصيلة_الدم}</code> تعمل أيضاً. يُضاف سطر «${WA_OPTOUT}» تلقائياً في نهاية كل رسالة عند الإرسال.</p>
     </div>
@@ -3217,7 +3228,7 @@ function waPreview(){
   const body=$("#wa-tpl-body"),t={...waCurTpl()};if(body)t.content=body.value;
   const p=($("#wa-prev-who")||{}).value;
   const c=p&&WA.contacts[p]?{p,...WA.contacts[p]}:WA_SAMPLE;
-  el.innerHTML=esc(waCompose(t,c,waRun())).replace(/\{[^{}\s]+\}/g,m=>`<span class="miss" title="متغير غير معروف">${m}</span>`);
+  el.innerHTML=(t.img?`<img class="wa-bubble-img" src="${t.img}" alt="">`:"")+esc(waCompose(t,c,waRun())).replace(/\{[^{}\s]+\}/g,m=>`<span class="miss" title="متغير غير معروف">${m}</span>`);
   const miss=waMissing(t.content,c,waRun());
   $("#wa-prev-warn").textContent=miss.length?"⚠️ قيم فارغة لهذا المتبرع: "+miss.join("، ")+" — ستظهر فارغة في الرسالة":"";
 }
@@ -3253,15 +3264,16 @@ async function waTplSave(){
   try{
     if(cur.isDefault){
       const orig=WA_TPL_DEF.find(t=>t.id===cur.id).content;
-      if(body.value===orig)await ref.delete();else await ref.set({content:body.value,at:Date.now()},{merge:true});
+      if(body.value!==orig)await ref.set({content:body.value,at:Date.now()},{merge:true});
+      else if(cur.img)await ref.update({content:firebase.firestore.FieldValue.delete()});else await ref.delete();
     }else{
       const ti=$("#wa-tpl-title");
       await ref.set({content:body.value,title:(ti&&ti.value.trim())||cur.title},{merge:true});
     }
     /* تحقق من الخادم نفسه (لا النسخة المحلية) أن النص وصل فعلاً قبل إعلان الحفظ */
     const chk=await ref.get({source:"server"}),want=cur.isDefault&&body.value===WA_TPL_DEF.find(t=>t.id===cur.id).content?null:body.value;
-    if((chk.exists?chk.data().content:null)!==want)throw {code:"aborted"};
-    WA.tplOv={...WA.tplOv};if(want==null)delete WA.tplOv[cur.id];else WA.tplOv[cur.id]={...(WA.tplOv[cur.id]||{}),...chk.data()};
+    if(((chk.exists?chk.data().content:null)??null)!==want)throw {code:"aborted"};
+    WA.tplOv={...WA.tplOv};if(!chk.exists)delete WA.tplOv[cur.id];else WA.tplOv[cur.id]=chk.data();
     WA.tplDirty=false;toast("✓ تم الحفظ نهائياً على الخادم");waRenderTab();
     return true;
   }catch(e){if(btn)btn.disabled=false;toast(friendlyErr(e),"err");return false;}
@@ -3296,8 +3308,58 @@ async function waTplDel(id){
 }
 async function waTplRestore(id){
   if(!await confirmDialog("استعادة النص الأصلي لهذه الرسالة وحذف تعديلاتك؟","استعادة"))return;
-  try{await db.collection("wa_templates").doc(id).delete();toast("تمت استعادة النص الأصلي");waRenderTab();}
+  try{const ref=db.collection("wa_templates").doc(id);if(waCurTpl().img)await ref.update({content:firebase.firestore.FieldValue.delete()});else await ref.delete();toast("تمت استعادة النص الأصلي");waRenderTab();}
   catch(e){toast(friendlyErr(e),"err");}
+}
+
+/* صورة مرفقة بالرسالة: تُضغط JPEG (≤ ~650KB لتسع وثيقة Firestore) وتُحفظ في wa_templates/{id}.img فوراً مع تحقق من الخادم */
+function waImgCompress(f){
+  return new Promise((ok,no)=>{
+    if(!f||!/^image\//.test(f.type))return no(new Error("type"));
+    const u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{URL.revokeObjectURL(u);let m=1600,q=.85,d="";
+      for(let i=0;i<12;i++){const k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas");
+        cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));
+        const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+        d=cv.toDataURL("image/jpeg",q);if(d.length<=650000)return ok(d);if(q>.6)q-=.1;else m=Math.round(m*.8);}
+      no(new Error("size"));};
+    im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("type"));};im.src=u;
+  });
+}
+async function waTplImgSet(img){
+  const cur=waCurTpl(),ref=db.collection("wa_templates").doc(cur.id);
+  if(img)await ref.set(cur.isDefault?{img}:{img,title:cur.title,content:(WA.tplOv[cur.id]||{}).content??cur.content,at:(WA.tplOv[cur.id]||{}).at||Date.now()},{merge:true});
+  else if(cur.isDefault&&!cur.modified)await ref.delete();
+  else await ref.update({img:firebase.firestore.FieldValue.delete()});
+  const chk=await ref.get({source:"server"});
+  if(((chk.exists?chk.data().img:null)||null)!==(img||null))throw {code:"aborted"};
+  WA.tplOv={...WA.tplOv};if(chk.exists)WA.tplOv[cur.id]=chk.data();else delete WA.tplOv[cur.id];
+}
+async function waTplImgPick(f){
+  if(!f)return;
+  let d;try{d=await waImgCompress(f);}catch(e){return toast(e.message==="size"?"الصورة كبيرة جداً — اختر صورة أصغر":"الملف ليس صورة صالحة","err");}
+  const keep=WA.tplDirty&&waTplIsDirty()?{b:$("#wa-tpl-body").value,t:($("#wa-tpl-title")||{}).value}:null;
+  try{await waTplImgSet(d);toast("✓ أُرفقت الصورة بالرسالة وحُفظت");}catch(e){return toast(friendlyErr(e),"err");}
+  waRenderTab();if(keep){$("#wa-tpl-body").value=keep.b;if(keep.t!=null&&$("#wa-tpl-title"))$("#wa-tpl-title").value=keep.t;waTplEdit();}
+}
+async function waTplImgDel(){
+  if(!await confirmDialog("إزالة الصورة المرفقة بهذه الرسالة؟","إزالة"))return;
+  const keep=WA.tplDirty&&waTplIsDirty()?{b:$("#wa-tpl-body").value,t:($("#wa-tpl-title")||{}).value}:null;
+  try{await waTplImgSet(null);toast("أُزيلت الصورة");}catch(e){return toast(friendlyErr(e),"err");}
+  waRenderTab();if(keep){$("#wa-tpl-body").value=keep.b;if(keep.t!=null&&$("#wa-tpl-title"))$("#wa-tpl-title").value=keep.t;waTplEdit();}
+}
+/* PNG للحافظة (الحافظة تقبل image/png فقط) */
+function waImgPNG(d){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext("2d").drawImage(im,0,0);cv.toBlob(b=>b?ok(b):no(),"image/png");};im.onerror=no;im.src=d;});}
+async function waImgBlob(d){return await (await fetch(d)).blob();}
+/* الكمبيوتر: نسخ الصورة للحافظة قبل فتح واتساب ويب (وإلا تنزيلها كبديل) */
+async function waImgToClipboard(d){
+  try{if(!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write)throw 0;
+    await navigator.clipboard.write([new ClipboardItem({"image/png":waImgPNG(d)})]);
+    toast("📋 الصورة منسوخة — الصقها في المحادثة بـ Ctrl+V (⌘+V) ثم اضغط إرسال");return true;
+  }catch(e){
+    const b=await waImgBlob(d),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="صورة_الرسالة.jpg";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("حُفظت صورة الرسالة — أرفقها في المحادثة ثم اضغط إرسال");return false;
+  }
 }
 
 /* ---------- تبويب شهادات الشكر ---------- */
@@ -3701,7 +3763,20 @@ async function waSend(p,kind){
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     toast("حُفظت صورة الشهادة — أرفقها في المحادثة ثم اضغط إرسال");
-  }else text=waCompose(waCurTpl(),ct,run);
+  }else{
+    const tpl=waCurTpl();text=waCompose(tpl,ct,run);
+    if(tpl.img){
+      if(waMobile()&&navigator.canShare){
+        const file=new File([await waImgBlob(tpl.img)],"صورة.jpg",{type:"image/jpeg"});
+        if(navigator.canShare({files:[file]})){
+          try{await navigator.clipboard.writeText(text);}catch(e){}
+          try{await navigator.share({files:[file],text});}catch(e){if(e&&e.name==="AbortError")return;}
+          return waOpened(run,p,kind);
+        }
+      }
+      await waImgToClipboard(tpl.img);
+    }
+  }
   const w=window.open(waURL(p,text),"wa_sender");
   if(!w)return toast("المتصفح منع فتح النافذة — اسمح بالنوافذ المنبثقة لهذا الموقع","err");
   waOpened(run,p,kind);
@@ -3718,6 +3793,7 @@ function waOpened(run,p,kind){
 function waReopen(){
   const pd=WA.pend;if(!pd)return;const c=WA.contacts[pd.p];if(!c)return;
   const text=pd.kind==="cert"?`شهادة شكر للمتبرع الكريم ${c.n}\n\nشكراً لك على تبرعك بالدم 🩸\n\n${WA_OPTOUT}`:waCompose(waCurTpl(),{p:pd.p,...c},waRun());
+  if(pd.kind!=="cert"&&waCurTpl().img&&!waMobile())waImgToClipboard(waCurTpl().img);
   if(!window.open(waURL(pd.p,text),"wa_sender"))toast("المتصفح منع فتح النافذة — اسمح بالنوافذ المنبثقة لهذا الموقع","err");
 }
 /* النتيجة: sent (بتأكيد المستخدم فقط) | failed | invalid (ليس على واتساب) | later (تبقى «تم الفتح») */
