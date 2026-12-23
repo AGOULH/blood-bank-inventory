@@ -533,7 +533,7 @@ ar:{
  u_added:"تمت إضافة المستخدم ✓", u_exists:"اسم المستخدم موجود مسبقاً", u_need:"أكمل الحقول المطلوبة",
  u_role_changed:"تم تغيير الصلاحية ✓", u_deleted:"تم حذف المستخدم", u_pass_changed:"تم تغيير كلمة المرور ✓",
  u_not_authorized:"هذه الصفحة للمدير العام فقط", u_no_self_delete:"لا يمكنك حذف حسابك الحالي",
- u_th_status:"الحالة", u_active:"نشط", u_disabled:"معطّل", u_disable:"تعطيل الحساب", u_enable:"تفعيل الحساب", u_disable_q:"تعطيل حساب «{u}»؟ لن يتمكن من تسجيل الدخول حتى يُعاد تفعيله.", u_disabled_ok:"تم تعطيل الحساب ✓", u_enabled_ok:"تم تفعيل الحساب ✓", u_no_self_disable:"لا يمكنك تعطيل حسابك الحالي", login_disabled:"هذا الحساب معطّل — تواصل مع المدير العام",
+ u_th_status:"الحالة", u_active:"نشط", u_disabled:"معطّل", u_disable:"تعطيل الحساب", u_enable:"تفعيل الحساب", u_disable_q:"تعطيل حساب «{u}»؟ لن يتمكن من تسجيل الدخول حتى يُعاد تفعيله.", u_disabled_ok:"تم تعطيل الحساب ✓", u_enabled_ok:"تم تفعيل الحساب ✓", u_no_self_disable:"لا يمكنك تعطيل حسابك الحالي", login_disabled:"هذا الحساب معطّل — تواصل مع المدير العام", rec_changed:"تغيّر هذا السجل من جهاز آخر — لم يُحفظ شيء، راجعه وأعد المحاولة", login_wait_sync:"هذا الجهاز لم يستلم بيانات النظام بعد — تأكد من الاتصال بالإنترنت وانتظر لحظات ثم أعد المحاولة",
  u_perms:"الصفحات المتاحة لهذا الحساب", u_perms_need:"اختر صفحة واحدة على الأقل", u_edit_perms:"تعديل الصفحات المتاحة",
  u_perms_for:"الصفحات المتاحة لـ: {u}", u_perms_saved:"تم حفظ الصلاحيات ✓", perms_all:"كل الصفحات", perms_none:"لا توجد صفحات متاحة",
  u_new_pass:"كلمة المرور الجديدة", u_reset_for:"تغيير كلمة مرور: {u}", u_del_q:"حذف المستخدم \"{u}\"؟",
@@ -709,7 +709,7 @@ en:{
  u_added:"User added ✓", u_exists:"Username already exists", u_need:"Complete the required fields",
  u_role_changed:"Role changed ✓", u_deleted:"User deleted", u_pass_changed:"Password changed ✓",
  u_not_authorized:"This page is for the super admin only", u_no_self_delete:"You can't delete your own account",
- u_th_status:"Status", u_active:"Active", u_disabled:"Disabled", u_disable:"Disable account", u_enable:"Enable account", u_disable_q:"Disable “{u}”? They won't be able to sign in until re-enabled.", u_disabled_ok:"Account disabled ✓", u_enabled_ok:"Account enabled ✓", u_no_self_disable:"You can't disable your own account", login_disabled:"This account is disabled — contact the super admin",
+ u_th_status:"Status", u_active:"Active", u_disabled:"Disabled", u_disable:"Disable account", u_enable:"Enable account", u_disable_q:"Disable “{u}”? They won't be able to sign in until re-enabled.", u_disabled_ok:"Account disabled ✓", u_enabled_ok:"Account enabled ✓", u_no_self_disable:"You can't disable your own account", login_disabled:"This account is disabled — contact the super admin", rec_changed:"This record was changed on another device — nothing was saved, review it and try again", login_wait_sync:"This device has not received the system data yet — check the internet connection, wait a moment and try again",
  u_perms:"Pages available to this account", u_perms_need:"Select at least one page", u_edit_perms:"Edit available pages",
  u_perms_for:"Available pages for: {u}", u_perms_saved:"Permissions saved ✓", perms_all:"All pages", perms_none:"No pages available",
  u_new_pass:"New password", u_reset_for:"Change password: {u}", u_del_q:"Delete user \"{u}\"?",
@@ -977,7 +977,7 @@ function needsL2L(code){ const c=catFind(code); return !!(c&&L2L_GROUPS.includes
 
 const lbl=o=> LANG==="en" ? (o.en||o.ar) : (o.ar||o.en);
 const labs=()=> DEFAULT_LABS.concat((DB.settings.customLabs||[]));
-function opts(list,sel){ return list.map(o=>`<option value="${o.k}" ${o.k===sel?"selected":""}>${esc(lbl(o))}</option>`).join(""); }
+function opts(list,sel){ return list.map(o=>`<option value="${esc(o.k)}" ${o.k===sel?"selected":""}>${esc(lbl(o))}</option>`).join(""); }
 function labelOf(list,key){ const o=list.find(x=>x.k===key); return o?lbl(o):(key||"—"); }
 
 /* ===================== Storage ===================== */
@@ -987,6 +987,7 @@ const PERM_ROUTES=["dashboard","receive","inventory","dispense","reorder","barco
 const blank=()=>({items:[],lots:[],txns:[],disposals:[],recalls:[],tempLogs:[],settings:{user:"admin",pass:"1234",warnDays:60,seeded:false,customLabs:[],customCatalog:[],orders:{},suppliers:[],tempUnits:[],permsMigrated:false,users:[{u:"admin",p:"1234",role:"superadmin",perms:PERM_ROUTES.slice()}]}});
 function normalize(d){ const base=blank(); d=d||{}; const incoming=d.settings||{}; const hadUsers=Array.isArray(incoming.users)&&incoming.users.length>0;
   d.settings=Object.assign(base.settings,incoming); d.items=d.items||[]; d.lots=d.lots||[]; d.txns=d.txns||[]; d.disposals=d.disposals||[]; d.recalls=d.recalls||[]; d.tempLogs=d.tempLogs||[]; d.audit=d.audit||[]; d.settings.customLabs=d.settings.customLabs||[]; d.settings.customCatalog=d.settings.customCatalog||[]; d.settings.orders=d.settings.orders||{}; d.settings.suppliers=d.settings.suppliers||[]; d.settings.tempUnits=d.settings.tempUnits||[];
+  d.settings.warnDays=Math.max(1,+d.settings.warnDays||60);
   if(!hadUsers){ d.settings.users=[{u:incoming.user||"admin",p:incoming.pass||"1234",role:"superadmin",perms:PERM_ROUTES.slice()}]; d.settings.permsMigrated=true; }
   if(!d.settings.permsMigrated){
     (d.settings.users||[]).forEach(u=>{ if(u.role==="admin") u.role="superadmin"; if(!Array.isArray(u.perms)) u.perms=PERM_ROUTES.slice(); });
@@ -1029,7 +1030,7 @@ const dispLots=code=>availLots(code).filter(l=>!isExpLot(l));
 const dispQtyOf=code=>dispLots(code).reduce((s,l)=>s+(+l.qtyRemaining||0),0);
 /* كمية حركة صرف تخص تشغيلة معيّنة (يستخدم تفصيل lots إن وُجد) */
 function txnLotQty(x,lk){ if(Array.isArray(x.lots)&&x.lots.length) return x.lots.filter(d=>String(d.lot||"").toLowerCase()===lk).reduce((s,d)=>s+(+d.take||0),0); return +x.qty||0; }
-const txnSign=x=>(x.type==="out"||x.type==="dispose"||(x.type==="adjust"&&x.delta<0))?"−":"+";
+const txnSign=x=>x.type==="adjust"&&x.delta==null?"":(x.type==="out"||x.type==="dispose"||(x.type==="adjust"&&x.delta<0))?"−":"+";
 const allLotsOf=code=>DB.lots.filter(l=>l.code===code).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999"));
 const availQtyOf=code=>DB.lots.filter(l=>l.code===code&&!isRej(l)&&!isHeld(l)).reduce((s,l)=>s+(+l.qtyRemaining||0),0);
 const rejectedQtyOf=code=>DB.lots.filter(l=>l.code===code&&isRej(l)).reduce((s,l)=>s+(+l.qtyRemaining||0),0);
@@ -1068,7 +1069,7 @@ function init(){
   applyStaticI18n();
   if(getSyncCfg()) startSync();
   const su=sessionStorage.getItem("inv_user");
-  if(su){ const f=(DB.settings.users||[]).find(x=>x.u===su); if(f&&!f.disabled){ currentUser={u:f.u,role:f.role,perms:f.perms||[]}; openApp(); } }
+  if(su&&!needFirstSync()){ const f=(DB.settings.users||[]).find(x=>x.u===su); if(f&&!f.disabled){ currentUser={u:f.u,role:f.role,perms:f.perms||[]}; openApp(); } }
   document.addEventListener("keydown",e=>{
     if(e.key==="Enter"&&$("login").style.display!=="none") App.login();
     if(e.key==="Escape") closeModal();
@@ -1089,7 +1090,10 @@ function toggleLang(){
   applyStaticI18n();
   if($("app").style.display==="block"){ tickDate(); renderSidebar(); go(location.hash.replace("#","")||"dashboard"); }
 }
+/* جهاز جديد لم يقرأ السحابة بعد: لا دخول بالحساب الافتراضي المحلي (وإلا صار مديراً عاماً بعد المزامنة) */
+const needFirstSync=()=>!!getSyncCfg()&&!syncReady&&!syncBase&&!DB.items.length&&!DB.txns.length;
 function login(){
+  if(needFirstSync()){ $("lg-err").textContent=t("login_wait_sync"); if(syncState!=="connecting") startSync(); return; }
   const u=$("lg-user").value.trim(), p=$("lg-pass").value;
   const found=(DB.settings.users||[]).find(x=>x.u===u&&x.p===p);
   if(found&&found.disabled){ $("lg-err").textContent=t("login_disabled"); $("lg-pass").value=""; return; }
@@ -1297,7 +1301,7 @@ function uxExpiryChart(){
   return `<div class="panel"><div class="panel-h"><h3>${t("ux_exp_t")}</h3><span class="hint">${t("ux_exp_s")}</span></div><div class="panel-b">${body}
     <div class="ux-exp-leg"><span><i class="exp"></i>${t("ux_exp_l_exp")}</span><span><i class="warn"></i>${t("ux_exp_l_warn")}</span><span><i class="ok"></i>${t("ux_exp_l_ok")}</span></div></div></div>`;
 }
-function uxAddDays(n){ const d=new Date(todayISO()+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function uxAddDays(n){ const d=new Date(todayISO()+"T00:00:00"); d.setDate(d.getDate()+n); return repYMD(d.getFullYear(),d.getMonth(),d.getDate()); }
 /* global search */
 function openSearch(){
   modal(t("ux_search"),`<div class="ux-sbox"><input id="uxQ" autocomplete="off" placeholder="${t("ux_search_ph")}"><div class="ux-shint">${t("ux_search_hint")}</div><div id="uxRes" class="ux-res"></div></div>`);
@@ -1455,8 +1459,8 @@ function renderInv(){
       <td><div class="row-actions">
         <button class="icon-btn" title="${t("tip_view_lots")}" aria-label="${t("tip_view_lots")}" onclick="App.toggleLots('${jsq(it.code)}')">${svgIcon("eye",16)}</button>
         <button class="icon-btn" title="${t("tip_barcode")}" aria-label="${t("tip_barcode")}" onclick="App.go('barcode');setTimeout(()=>App.pickBarcode('${jsq(it.code)}'),60)">${svgIcon("tag",16)}</button>
-        <button class="icon-btn" title="${t("tip_edit")}" aria-label="${t("tip_edit")}" onclick="App.editItem('${it.id}')">${svgIcon("edit",16)}</button>
-        <button class="icon-btn danger" title="${t("tip_delete")}" aria-label="${t("tip_delete")}" onclick="App.delItem('${it.id}')">${svgIcon("trash",16)}</button>
+        <button class="icon-btn" title="${t("tip_edit")}" aria-label="${t("tip_edit")}" onclick="App.editItem('${jsq(it.id)}')">${svgIcon("edit",16)}</button>
+        <button class="icon-btn danger" title="${t("tip_delete")}" aria-label="${t("tip_delete")}" onclick="App.delItem('${jsq(it.id)}')">${svgIcon("trash",16)}</button>
       </div></td></tr>
       <tr id="lots-${esc(it.code)}" style="display:none"><td colspan="9" style="padding:0">${lotsTable(it.code)}</td></tr>`;});
   h+=`</tbody></table></div><div class="stat-line"><span>${t("shown_items",{n:num(rows.length)})}</span><span>${t("total_qty",{q:num(rows.reduce((s,it)=>s+availQtyOf(it.code),0))})}</span></div>`;
@@ -1469,7 +1473,7 @@ function lotsTable(code){
   h+=`<table style="font-size:13px"><thead><tr><th>${t("th_lot")}</th><th>${t("th_exp")}</th><th class="num">${t("th_received")}</th><th class="num">${t("th_remaining")}</th><th>${t("th_lab")}</th><th>${t("th_supplier")}</th><th>${t("th_status")}</th><th></th></tr></thead><tbody>`;
   lots.forEach(l=>{const st=lotStatus(l);
     h+=`<tr><td class="mono">${esc(l.lot||"—")}</td><td>${fmtG(l.expiry)}</td><td class="num">${num(l.qtyReceived)}</td><td class="num"><b>${num(l.qtyRemaining)}</b></td><td>${esc(labelOf(labs(),l.lab))}</td><td>${esc(l.supplier||"—")}</td><td><span class="tag ${st.cls}">${lotStatusText(st)}</span></td>
-      <td><div class="row-actions"><button class="icon-btn" title="${t("tip_adjust")}" aria-label="${t("tip_adjust")}" onclick="App.adjustLot('${l.id}')">⚖️</button>${l.qc==="pending"?`<button class="icon-btn" title="${t("tip_qc_release")}" aria-label="${t("tip_qc_release")}" onclick="App.releaseQC('${l.id}')">✅</button>`:""}${(l.qtyRemaining>0&&!l.disposed&&!l.recalled)?`<button class="icon-btn danger" title="${t("tip_recall")}" aria-label="${t("tip_recall")}" onclick="App.recallLot('${l.id}')">🚩</button>`:""}${(l.qtyRemaining>0&&!l.disposed)?`<button class="icon-btn danger" title="${t("tip_dispose")}" aria-label="${t("tip_dispose")}" onclick="App.disposeLot('${l.id}')">🚮</button>`:""}<button class="icon-btn danger" title="${t("act_delete")}" aria-label="${t("act_delete")}" onclick="App.delLot('${l.id}')">🗑</button></div></td></tr>`;});
+      <td><div class="row-actions"><button class="icon-btn" title="${t("tip_adjust")}" aria-label="${t("tip_adjust")}" onclick="App.adjustLot('${jsq(l.id)}')">⚖️</button>${l.qc==="pending"?`<button class="icon-btn" title="${t("tip_qc_release")}" aria-label="${t("tip_qc_release")}" onclick="App.releaseQC('${jsq(l.id)}')">✅</button>`:""}${(l.qtyRemaining>0&&!l.disposed&&!l.recalled)?`<button class="icon-btn danger" title="${t("tip_recall")}" aria-label="${t("tip_recall")}" onclick="App.recallLot('${jsq(l.id)}')">🚩</button>`:""}${(l.qtyRemaining>0&&!l.disposed)?`<button class="icon-btn danger" title="${t("tip_dispose")}" aria-label="${t("tip_dispose")}" onclick="App.disposeLot('${jsq(l.id)}')">🚮</button>`:""}<button class="icon-btn danger" title="${t("act_delete")}" aria-label="${t("act_delete")}" onclick="App.delLot('${jsq(l.id)}')">🗑</button></div></td></tr>`;});
   h+=`</tbody></table></div>`; return h;
 }
 function toggleLots(code){ const r=$("lots-"+code); if(r) r.style.display=r.style.display==="none"?"":"none"; }
@@ -1512,7 +1516,7 @@ pages.receive=()=>`
 var catPer=null, catKit="box", catUnit="box";
 function catGroup(){
   const gk=$("rc-cgroup").value; const sel=$("rc-citem");
-  sel.innerHTML=`<option value="">${t("cat_pick_item")}</option>`+catItemsOf(gk).map(it=>`<option value="${it.code}">${esc(it.n)}</option>`).join("");
+  sel.innerHTML=`<option value="">${t("cat_pick_item")}</option>`+catItemsOf(gk).map(it=>`<option value="${esc(it.code)}">${esc(it.n)}</option>`).join("");
   $("rc-cinfo").textContent="";
 }
 function catItem(){
@@ -1922,7 +1926,7 @@ function resolveScan(code){
   }
 }
 function scanGo(action,code){ stopScanCam(); closeModal();
-  if(action==="view"){ invSearch=code; invFilter="all"; go("inventory"); setTimeout(()=>toggleLots(code),90); }
+  if(action==="view"){ invSearch=code; invFilter="all"; invGroup="all"; go("inventory"); setTimeout(()=>toggleLots(code),90); }
   else if(action==="receive"){ go("receive"); setTimeout(()=>{const e=$("rc-code"); if(e){e.value=code; onCodeType();}},90); }
   else if(action==="dispense"){ go("dispense"); setTimeout(()=>{const e=$("ds-code"); if(e){e.value=code; if([...e.options].some(o=>o.value===code)){dispenseInfo();}else{toast(t("dis_empty_t"),"err");}}},90); }
 }
@@ -1961,8 +1965,8 @@ function renderLog(){
   const tt={in:t("f_in"),out:t("f_out"),adjust:t("f_adjust"),dispose:t("f_dispose")};
   let h=`<div class="tbl-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_type")}</th><th>${t("th_code")}</th><th>${t("th_name")}</th><th>${t("th_lot")}</th><th class="num">${t("th_qty")}</th><th>${t("th_lab")}</th><th>${t("th_party")}</th><th>${t("th_inspection")}</th><th>${t("th_user")}</th><th>${t("th_notes")}</th></tr></thead><tbody>`;
   rows.forEach(x=>{const m=meta[x.type]||meta.adjust; const it=DB.items.find(i=>i.code===x.code);
-    const insp = x.type==="in"&&x.inspection ? `<span class="tag ${x.inspection==="rejected"?"danger":"ok"}">${labelOf(INSPECT,x.inspection)}</span>` : "—";
-    h+=`<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${tt[x.type]||x.type}</span></td><td class="mono">${esc(x.code)}</td><td>${esc(it?it.name:"—")}</td><td class="mono">${esc(x.lot||"—")}</td><td class="num"><b>${txnSign(x)}${num(x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${insp}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;});
+    const insp = x.type==="in"&&x.inspection ? `<span class="tag ${x.inspection==="rejected"?"danger":"ok"}">${esc(labelOf(INSPECT,x.inspection))}</span>` : "—";
+    h+=`<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${esc(tt[x.type]||x.type)}</span></td><td class="mono">${esc(x.code)}</td><td>${esc(it?it.name:"—")}</td><td class="mono">${esc(x.lot||"—")}</td><td class="num"><b>${txnSign(x)}${num(x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${insp}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;});
   h+=`</tbody></table></div><div class="stat-line"><span>${t("moves_count",{n:num(rows.length)})}</span></div>`;
   $("logBody").innerHTML=h;
 }
@@ -2068,7 +2072,7 @@ function renderTrace(){
     <div class="kpi"><div class="kpi-body"><div class="lbl">${t("trace_sum_destroyed")}</div><div class="val">${num(destroyed)}</div></div><div class="kpi-ic red">${svgIcon("trash",24)}</div></div>
     <div class="kpi"><div class="kpi-body"><div class="lbl">${t("trace_sum_rem")}</div><div class="val">${num(rem)}</div></div><div class="kpi-ic greend">${svgIcon("package",24)}</div></div></div>`;
   h+=`<div class="panel"><div class="panel-h"><h3>${t("trace_lots_h")}</h3></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_name")}</th><th>${t("th_code")}</th><th>${t("th_exp")}</th><th class="num">${t("th_received")}</th><th class="num">${t("th_remaining")}</th><th>${t("th_lab")}</th><th>${t("th_supplier")}</th><th>${t("th_status")}</th></tr></thead><tbody>${lots.length?lots.map(l=>{const it=DB.items.find(i=>i.code===l.code);const st=lotStatus(l);return `<tr><td><b>${esc(it?it.name:l.code)}</b></td><td class="mono">${esc(l.code)}</td><td>${fmtG(l.expiry)}</td><td class="num">${num(l.qtyReceived)}</td><td class="num"><b>${num(l.qtyRemaining)}</b></td><td>${esc(labelOf(labs(),l.lab))}</td><td>${esc(l.supplier||"—")}</td><td><span class="tag ${st.cls}">${lotStatusText(st)}</span></td></tr>`;}).join(""):`<tr><td colspan="8" class="muted" style="text-align:center">—</td></tr>`}</tbody></table></div></div></div>`;
-  h+=`<div class="panel"><div class="panel-h"><h3>${t("trace_moves_h")}</h3><span class="hint">${t("moves_count",{n:num(moves.length)})}</span></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_type")}</th><th class="num">${t("th_qty")}</th><th>${t("th_lab")}</th><th>${t("th_party")}</th><th>${t("th_user")}</th><th>${t("th_notes")}</th></tr></thead><tbody>${moves.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>{const m=meta[x.type]||meta.adjust;return `<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${tt[x.type]||x.type}</span></td><td class="num"><b>${txnSign(x)}${num(x.type==="out"?txnLotQty(x,ql):x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;}).join("")}</tbody></table></div></div></div>`;
+  h+=`<div class="panel"><div class="panel-h"><h3>${t("trace_moves_h")}</h3><span class="hint">${t("moves_count",{n:num(moves.length)})}</span></div><div class="panel-b"><div class="tbl-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_type")}</th><th class="num">${t("th_qty")}</th><th>${t("th_lab")}</th><th>${t("th_party")}</th><th>${t("th_user")}</th><th>${t("th_notes")}</th></tr></thead><tbody>${moves.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>{const m=meta[x.type]||meta.adjust;return `<tr><td>${fmtG(x.date)}</td><td><span class="tag ${m.cls}">${m.i} ${esc(tt[x.type]||x.type)}</span></td><td class="num"><b>${txnSign(x)}${num(x.type==="out"?txnLotQty(x,ql):x.qty)}</b></td><td>${esc(labelOf(labs(),x.lab))}</td><td>${esc(x.party||"—")}</td><td>${esc(x.user||"—")}</td><td>${esc(x.note||"—")}</td></tr>`;}).join("")}</tbody></table></div></div></div>`;
   box.innerHTML=h;
 }
 
@@ -2089,7 +2093,7 @@ pages.settings=()=>{
     <div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px">${t("labs_default")}</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${DEFAULT_LABS.map(l=>`<span class="tag mut">${esc(lbl(l))}</span>`).join("")}</div>
     <div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px">${t("labs_custom")}</div>
-    <div id="customLabs" style="margin-bottom:12px">${custom.length?custom.map(l=>`<span class="tag info" style="margin:0 4px 6px 0">${esc(lbl(l))} <button class="icon-btn danger" style="padding:0 6px;margin-inline-start:4px" title="${t("act_delete")}" aria-label="${t("act_delete")+" "+esc(lbl(l))}" onclick="App.delLab('${l.k}')">×</button></span>`).join(""):`<span class="muted" style="font-size:13px">${t("no_custom_labs")}</span>`}</div>
+    <div id="customLabs" style="margin-bottom:12px">${custom.length?custom.map(l=>`<span class="tag info" style="margin:0 4px 6px 0">${esc(lbl(l))} <button class="icon-btn danger" style="padding:0 6px;margin-inline-start:4px" title="${t("act_delete")}" aria-label="${t("act_delete")+" "+esc(lbl(l))}" onclick="App.delLab('${jsq(l.k)}')">×</button></span>`).join(""):`<span class="muted" style="font-size:13px">${t("no_custom_labs")}</span>`}</div>
     <div class="form-grid"><div><label>${t("f_lab_ar")}</label><input id="lab-ar"></div><div><label>${t("f_lab_en")}</label><input id="lab-en"></div></div>
     <div style="margin-top:10px"><button class="btn soft" onclick="App.addLab()">${t("btn_add_lab")}</button></div>
   </div></div>
@@ -2148,8 +2152,8 @@ function backup(){ if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
 function restore(ev){
   if(!isSuperAdmin()){ ev.target.value=""; return toast(t("u_not_authorized"),"err"); }
   const f=ev.target.files[0]; if(!f)return; const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.items||!d.lots||!d.txns) throw new Error(t("invalid_file"));
-    confirmAction(t("restore_q"),()=>{ try{ backup(); }catch(e){} const keepAudit=(DB.audit||[]).slice(); DB=normalize(d); DB.audit=keepAudit; audit("aud_restore",f.name); save(); toast(t("ok_imported"),"ok"); go("dashboard"); },t("btn_replace_data"));
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d||![d.items,d.lots,d.txns].every(Array.isArray)) throw new Error(t("invalid_file"));
+    confirmAction(t("restore_q"),()=>{ try{ backup(); }catch(e){} const keepAudit=(DB.audit||[]).slice(); if(!(d.settings&&Array.isArray(d.settings.users)&&d.settings.users.length)) d.settings=Object.assign({},d.settings,{users:clone(DB.settings.users),permsMigrated:true}); /* نسخة بلا حسابات: لا ترجع admin/1234 */ DB=normalize(d); DB.audit=keepAudit; audit("aud_restore",f.name); save(); toast(t("ok_imported"),"ok"); go("dashboard"); },t("btn_replace_data"));
   }catch(e){ toast(t("read_fail",{msg:e.message}),"err"); } };
   r.readAsText(f); ev.target.value="";
 }
@@ -2212,6 +2216,7 @@ function editPerms(u){
   modal(t("u_perms_for",{u:u}),`<div style="display:flex;flex-wrap:wrap;gap:10px">${permChecks("ep-perm",usr.perms||[])}</div>`,
     `<button class="btn" id="ep-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
   $("ep-save").onclick=()=>{
+    const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr)return goneMsg();
     const perms=[...document.querySelectorAll(".ep-perm:checked")].map(el=>el.value);
     if(!perms.length)return toast(t("u_perms_need"),"err");
     usr.perms=perms;
@@ -2224,7 +2229,7 @@ function resetUserPass(u){
   const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr)return;
   modal(t("u_reset_for",{u:u}),`<div class="field"><label>${t("u_new_pass")}</label><input id="rp-pass" type="text"></div>`,
     `<button class="btn" id="rp-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  $("rp-save").onclick=()=>{ const np=$("rp-pass").value; if(!np)return toast(t("u_need"),"err"); usr.p=np; audit("aud_user_pass",u); save(); closeModal(); toast(t("u_pass_changed"),"ok"); };
+  $("rp-save").onclick=()=>{ const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr)return goneMsg(); const np=$("rp-pass").value; if(!np)return toast(t("u_need"),"err"); usr.p=np; audit("aud_user_pass",u); save(); closeModal(); toast(t("u_pass_changed"),"ok"); };
 }
 function renameUser(u){
   if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
@@ -2232,6 +2237,7 @@ function renameUser(u){
   modal(t("u_rename_for",{u:u}),`<div class="field"><label>${t("u_new_username")}</label><input id="ru-user" value="${esc(u)}"></div>`,
     `<button class="btn" id="ru-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
   $("ru-save").onclick=()=>{
+    const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr)return goneMsg();
     const nu=$("ru-user").value.trim();
     if(!nu)return toast(t("u_need"),"err");
     if(nu!==u&&(DB.settings.users||[]).some(x=>x.u===nu))return toast(t("u_exists"),"err");
@@ -2244,7 +2250,7 @@ function toggleUserDisabled(u){
   if(!isSuperAdmin())return toast(t("u_not_authorized"),"err");
   if(u===curUser())return toast(t("u_no_self_disable"),"err");
   const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr||usr.role==="superadmin")return toast(t("u_not_authorized"),"err");
-  const apply=()=>{ usr.disabled=!usr.disabled; if(!usr.disabled) delete usr.disabled; audit(usr.disabled?"aud_user_disable":"aud_user_enable",u); save(); toast(t(usr.disabled?"u_disabled_ok":"u_enabled_ok"),"ok"); go("users"); };
+  const apply=()=>{ const usr=(DB.settings.users||[]).find(x=>x.u===u); if(!usr)return goneMsg(); usr.disabled=!usr.disabled; if(!usr.disabled) delete usr.disabled; audit(usr.disabled?"aud_user_disable":"aud_user_enable",u); save(); toast(t(usr.disabled?"u_disabled_ok":"u_enabled_ok"),"ok"); go("users"); };
   if(usr.disabled) apply(); else confirmAction(t("u_disable_q",{u:u}),apply,t("u_disable"));
 }
 function delUser(u){
@@ -2262,12 +2268,12 @@ pages.products=()=>{
     <div class="head-actions"><button class="btn soft" onclick="App.addProduct()">${t("p_add")}</button></div></div>
   <div class="panel"><div class="panel-b">
     ${items.length?`<div class="tbl-wrap"><table><thead><tr><th>${t("th_code")}</th><th>${t("th_name")}</th><th>${t("f_man")}</th><th>${t("f_cat")}</th><th>${t("f_unit")}</th><th class="num">${t("f_min")}</th><th class="num">${t("th_avail")}</th><th>${t("u_th_actions")}</th></tr></thead><tbody>
-    ${items.map(it=>`<tr><td><span class="tag mut mono">${esc(it.code)}</span></td><td><b>${esc(it.name)}</b></td><td>${esc(it.manufacturer||"—")}</td><td>${esc(labelOf(CATS,it.category))}</td><td>${esc(labelOf(UNITS,it.unit))}</td><td class="num">${num(it.minQty||0)}</td><td class="num">${num(availQtyOf(it.code))}</td><td><div class="row-actions"><button class="icon-btn" title="${t("act_edit")}" aria-label="${t("act_edit")}" onclick="App.editItem('${it.id}')">${svgIcon("edit",16)}</button><button class="icon-btn danger" title="${t("act_delete")}" aria-label="${t("act_delete")}" onclick="App.delItem('${it.id}')">${svgIcon("trash",16)}</button></div></td></tr>`).join("")}
+    ${items.map(it=>`<tr><td><span class="tag mut mono">${esc(it.code)}</span></td><td><b>${esc(it.name)}</b></td><td>${esc(it.manufacturer||"—")}</td><td>${esc(labelOf(CATS,it.category))}</td><td>${esc(labelOf(UNITS,it.unit))}</td><td class="num">${num(it.minQty||0)}</td><td class="num">${num(availQtyOf(it.code))}</td><td><div class="row-actions"><button class="icon-btn" title="${t("act_edit")}" aria-label="${t("act_edit")}" onclick="App.editItem('${jsq(it.id)}')">${svgIcon("edit",16)}</button><button class="icon-btn danger" title="${t("act_delete")}" aria-label="${t("act_delete")}" onclick="App.delItem('${jsq(it.id)}')">${svgIcon("trash",16)}</button></div></td></tr>`).join("")}
     </tbody></table></div>`:`<div class="empty"><div class="em-ic">${svgIcon("package",36,1.5)}</div><h4>${t("p_empty")}</h4><button class="btn" style="margin-top:12px" onclick="App.addProduct()">${t("p_add")}</button></div>`}
   </div></div>
   <div class="panel"><div class="panel-h"><h3>${t("p_catalog")}</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hint">${t("p_catalog_hint")}</span><button class="btn sm soft" onclick="App.addCatItem()">${t("cat_add_btn")}</button></div></div><div class="panel-b">
     ${CATALOG.map(g=>`<div style="margin-bottom:12px"><b style="font-size:13px;color:var(--crimson-dark)">${esc(lbl(g))}</b>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">${catItemsOf(g.g).map(it=>`<span class="tag ${it.custom?"info":"mut"}" title="${it.per?("1 "+lbl(CAT_KITS[it.kit]||{ar:"",en:""})+" = "+it.per+" "+labelOf(UNITS,it.u)):esc(labelOf(UNITS,it.u))}">${esc(it.n)}${it.custom?` <button class="icon-btn danger" style="padding:0 5px;margin-inline-start:3px" title="${t("act_delete")}" aria-label="${t("act_delete")+" "+esc(it.n)}" onclick="App.delCatItem('${jsq(it.code)}')">×</button>`:""}</span>`).join("")}</div></div>`).join("")}
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">${catItemsOf(g.g).map(it=>`<span class="tag ${it.custom?"info":"mut"}" title="${it.per?("1 "+lbl(CAT_KITS[it.kit]||{ar:"",en:""})+" = "+num(it.per)+" "+esc(labelOf(UNITS,it.u))):esc(labelOf(UNITS,it.u))}">${esc(it.n)}${it.custom?` <button class="icon-btn danger" style="padding:0 5px;margin-inline-start:3px" title="${t("act_delete")}" aria-label="${t("act_delete")+" "+esc(it.n)}" onclick="App.delCatItem('${jsq(it.code)}')">×</button>`:""}</span>`).join("")}</div></div>`).join("")}
   </div></div>`;
 };
 function addCatItem(){
@@ -2392,6 +2398,10 @@ function importRows(force){
 }
 
 /* item / lot modals */
+/* المزامنة قد تستبدل DB والنافذة مفتوحة: كل حفظ يعيد جلب السجل بمعرّفه بدل المرجع القديم */
+function goneMsg(){ closeModal(); toast(t("rec_changed"),"err"); refreshList(); }
+/* نوافذ الأصناف تُفتح من «المخزون» ومن «المنتجات» — حدّث الصفحة المفتوحة */
+function refreshList(){ if($("invBody")) renderInv(); else go(curRoute||"dashboard",false); }
 function editItem(id){
   const it=DB.items.find(i=>i.id===id); if(!it)return;
   modal(t("edit_item"),`<div class="form-grid">
@@ -2400,20 +2410,21 @@ function editItem(id){
     <div><label>${t("f_man")}</label><input id="ei-man" value="${esc(it.manufacturer||"")}"></div>
     <div><label>${t("f_cat")}</label><select id="ei-cat">${opts(CATS,it.category)}</select></div>
     <div><label>${t("f_unit")}</label><select id="ei-unit">${opts(UNITS,it.unit)}</select></div>
-    <div><label>${t("f_min")}</label><input id="ei-min" type="number" min="0" value="${it.minQty||0}"></div>
+    <div><label>${t("f_min")}</label><input id="ei-min" type="number" min="0" value="${esc(it.minQty||0)}"></div>
     <div class="full"><label>${t("f_ifu")}</label><input id="ei-ifu" value="${esc(it.ifu||"")}" placeholder="${t("ifu_hint")}"></div>
   </div>`,`<button class="btn" id="ei-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
   $("ei-save").onclick=()=>{
+    const it=DB.items.find(i=>i.id===id); if(!it)return goneMsg();
     const nc=$("ei-code").value.trim();
     if(!nc||!$("ei-name").value.trim())return toast(t("err_code_name"),"err");
     if(nc!==it.code&&DB.items.some(x=>x.code===nc))return toast(t("err_code_used"),"err");
-    if(nc!==it.code){ DB.lots.forEach(l=>{if(l.code===it.code)l.code=nc;}); DB.txns.forEach(x=>{if(x.code===it.code)x.code=nc;}); it.code=nc; }
+    if(nc!==it.code){ DB.lots.forEach(l=>{if(l.code===it.code)l.code=nc;}); DB.txns.forEach(x=>{if(x.code===it.code)x.code=nc;}); [DB.disposals,DB.recalls].forEach(a=>(a||[]).forEach(x=>{if(x.code===it.code)x.code=nc;})); const od=DB.settings.orders||{}; if(od[it.code]){ od[nc]=od[it.code]; delete od[it.code]; } it.code=nc; }
     it.name=$("ei-name").value.trim(); it.manufacturer=$("ei-man").value.trim(); it.category=$("ei-cat").value; it.unit=$("ei-unit").value; it.minQty=+$("ei-min").value||0; it.ifu=$("ei-ifu").value.trim();
-    save(); closeModal(); toast(t("ok_edited"),"ok"); renderInv();
+    save(); closeModal(); toast(t("ok_edited"),"ok"); refreshList();
   };
 }
 function delItem(id){ const it=DB.items.find(i=>i.id===id); if(!it)return;
-  confirmAction(t("del_item_q",{name:it.name}),()=>{ DB.items=DB.items.filter(i=>i.id!==id); DB.lots=DB.lots.filter(l=>l.code!==it.code); audit("aud_item_del",it.code+" — "+it.name); save(); toast(t("ok_deleted"),"ok"); renderInv(); },t("btn_del_item")); }
+  confirmAction(t("del_item_q",{name:it.name}),()=>{ DB.items=DB.items.filter(i=>i.id!==id); DB.lots=DB.lots.filter(l=>l.code!==it.code); audit("aud_item_del",it.code+" — "+it.name); save(); toast(t("ok_deleted"),"ok"); refreshList(); },t("btn_del_item")); }
 function addLot(code){ const it=DB.items.find(i=>i.code===code);
   modal(t("add_lot_title",{name:it?it.name:code}),`<div class="form-grid">
     <div><label class="req">${t("f_lot")}</label><input id="al-lot"></div>
@@ -2429,22 +2440,22 @@ function addLot(code){ const it=DB.items.find(i=>i.code===code);
     if(daysTo(exp)<0)return toast(t("err_past_exp"),"err");
     DB.lots.push({id:uid(),code,lot,expiry:exp,qtyReceived:qty,qtyRemaining:qty,supplier:$("al-sup").value.trim(),lab,inspection:insp,rejected:rej,receivedAt:todayISO()});
     DB.txns.push({id:uid(),ts:nowTS(),type:"in",code,lot,qty,date:todayISO(),party:$("al-sup").value.trim()||t("party_incoming"),lab,inspection:insp,note:t("manual_lot_note"),user:curUser()});
-    save(); closeModal(); toast(t("ok_lot_added"),"ok"); renderInv();
+    save(); closeModal(); toast(t("ok_lot_added"),"ok"); refreshList();
   };
 }
 function adjustLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return; if(l.disposed)return toast(t("lst_disposed_lock"),"err");
   modal(t("adjust_lot_title"),`<p class="muted" style="margin-top:0">${t("adjust_lot_info",{lot:`<b class="mono">${esc(l.lot||"—")}</b>`,q:`<b>${num(l.qtyRemaining)}</b>`})}</p>
-    <div class="field"><label>${t("f_new_remaining")}</label><input id="aj-qty" type="number" min="0" value="${l.qtyRemaining}"></div>
+    <div class="field"><label>${t("f_new_remaining")}</label><input id="aj-qty" type="number" min="0" value="${esc(l.qtyRemaining)}"></div>
     <div class="field"><label>${t("f_adjust_reason")}</label><input id="aj-note" placeholder="${t("adjust_reason_ph")}"></div>`,
     `<button class="btn" id="aj-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  $("aj-save").onclick=()=>{ const q=+$("aj-qty").value; if(q<0||isNaN(q))return toast(t("err_bad_qty"),"err");
+  $("aj-save").onclick=()=>{ const l=DB.lots.find(x=>x.id===id); if(!l||l.disposed)return goneMsg(); const q=+$("aj-qty").value; if(q<0||isNaN(q))return toast(t("err_bad_qty"),"err");
     const diff=q-l.qtyRemaining; if(diff===0){ closeModal(); return; } l.qtyRemaining=q; if(l.qtyReceived<q)l.qtyReceived=q;
     DB.txns.push({id:uid(),ts:nowTS(),type:"adjust",code:l.code,lot:l.lot,qty:Math.abs(diff),delta:diff,date:todayISO(),party:t("party_count"),lab:l.lab,note:$("aj-note").value.trim()||(diff>=0?t("adj_inc"):t("adj_dec")),user:curUser()});
-    save(); closeModal(); toast(t("ok_qty_adjusted"),"ok"); renderInv();
+    save(); closeModal(); toast(t("ok_qty_adjusted"),"ok"); refreshList();
   };
 }
 function delLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return;
-  confirmAction(t("del_lot_q",{lot:l.lot||"—",q:num(l.qtyRemaining)}),()=>{ DB.lots=DB.lots.filter(x=>x.id!==id); audit("aud_lot_del",l.code+" / "+(l.lot||"—")+" — "+num(l.qtyRemaining)); save(); toast(t("ok_lot_deleted"),"ok"); renderInv(); },t("btn_del_lot")); }
+  confirmAction(t("del_lot_q",{lot:l.lot||"—",q:num(l.qtyRemaining)}),()=>{ DB.lots=DB.lots.filter(x=>x.id!==id); audit("aud_lot_del",l.code+" / "+(l.lot||"—")+" — "+num(l.qtyRemaining)); save(); toast(t("ok_lot_deleted"),"ok"); refreshList(); },t("btn_del_lot")); }
 function disposeLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return; const it=DB.items.find(i=>i.code===l.code);
   modal(t("dispose_title"),`<p class="muted" style="margin-top:0">${t("dispose_info",{name:`<b>${esc(it?it.name:l.code)}</b>`,lot:`<b class="mono">${esc(l.lot||"—")}</b>`,q:`<b>${num(l.qtyRemaining)}</b>`})}</p>
     <div class="form-grid">
@@ -2454,13 +2465,13 @@ function disposeLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l)return; const
       <div class="full"><label>${t("f_note")}</label><input id="dp-note" placeholder="${t("optional_ph")}"></div>
     </div>`,
     `<button class="btn danger" id="dp-save">${t("btn_dispose_confirm")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  $("dp-save").onclick=()=>{ const reason=$("dp-reason").value.trim(), by=$("dp-by").value.trim()||curUser(), date=$("dp-date").value||todayISO(), note=$("dp-note").value.trim();
+  $("dp-save").onclick=()=>{ const l=DB.lots.find(x=>x.id===id); if(!l||l.disposed)return goneMsg(); const reason=$("dp-reason").value.trim(), by=$("dp-by").value.trim()||curUser(), date=$("dp-date").value||todayISO(), note=$("dp-note").value.trim();
     if(!reason)return toast(t("dispose_need_reason"),"err");
     const qty=l.qtyRemaining;
     DB.disposals.push({id:uid(),ts:nowTS(),code:l.code,name:it?it.name:l.code,lot:l.lot||"",expiry:l.expiry||"",qty,reason,by,date,lab:l.lab||"",note});
     DB.txns.push({id:uid(),ts:nowTS(),type:"dispose",code:l.code,lot:l.lot,qty,date,party:reason,lab:l.lab,note:t("dispose_txn_note",{reason})+(note?(" — "+note):""),user:curUser()});
     l.qtyRemaining=0; l.disposed=true; l.disposeReason=reason; l.disposeBy=by; l.disposeDate=date;
-    save(); closeModal(); toast(t("ok_disposed"),"ok"); renderInv();
+    save(); closeModal(); toast(t("ok_disposed"),"ok"); refreshList();
   };
 }
 function releaseQC(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.qc!=="pending")return; const it=DB.items.find(i=>i.code===l.code);
@@ -2472,10 +2483,10 @@ function releaseQC(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.qc!=="pendi
       <div class="full"><label>${t("qc_note")}</label><input id="qc-note" placeholder="${t("qc_note_ph")}"></div>
     </div>`,
     `<button class="btn" id="qc-save">${t("btn_save")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  $("qc-save").onclick=()=>{ const res=$("qc-result").value, by=$("qc-by").value.trim()||curUser(), date=$("qc-date").value||todayISO(), note=$("qc-note").value.trim();
+  $("qc-save").onclick=()=>{ const l=DB.lots.find(x=>x.id===id); if(!l||l.qc!=="pending")return goneMsg(); const res=$("qc-result").value, by=$("qc-by").value.trim()||curUser(), date=$("qc-date").value||todayISO(), note=$("qc-note").value.trim();
     l.qc=res; l.qcBy=by; l.qcDate=date; l.qcNote=note;
     DB.txns.push({id:uid(),ts:nowTS(),type:"adjust",code:l.code,lot:l.lot,qty:l.qtyRemaining,date,party:t("qc_party"),lab:l.lab,note:(res==="released"?t("qc_released_note"):t("qc_failed_note"))+(note?(" — "+note):""),user:curUser()});
-    save(); closeModal(); toast(res==="released"?t("ok_qc_released"):t("ok_qc_failed"), res==="released"?"ok":"err"); renderInv();
+    save(); closeModal(); toast(res==="released"?t("ok_qc_released"):t("ok_qc_failed"), res==="released"?"ok":"err"); refreshList();
   };
 }
 function recallLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.recalled)return; const it=DB.items.find(i=>i.code===l.code);
@@ -2490,14 +2501,14 @@ function recallLot(id){ const l=DB.lots.find(x=>x.id===id); if(!l||l.recalled)re
       <div><label>${t("recall_by")}</label><input id="rcl-by" value="${esc(curUser())}"></div>
     </div>`,
     `<button class="btn danger" id="rcl-save">${t("btn_recall_confirm")}</button><button class="btn ghost" onclick="App.closeModal()">${t("btn_cancel")}</button>`);
-  $("rcl-save").onclick=()=>{ const reason=$("rcl-reason").value.trim(); if(!reason)return toast(t("recall_need_reason"),"err");
+  $("rcl-save").onclick=()=>{ const l=DB.lots.find(x=>x.id===id); if(!l||l.recalled)return goneMsg(); const reason=$("rcl-reason").value.trim(); if(!reason)return toast(t("recall_need_reason"),"err");
     const ref=$("rcl-ref").value.trim(), by=$("rcl-by").value.trim()||curUser(), date=todayISO();
     const sameLots=DB.lots.filter(x=>x.code===l.code&&String(x.lot||"")===String(l.lot||"")&&!x.disposed);
     const heldQty=sameLots.reduce((s,x)=>s+(+x.qtyRemaining||0),0);
     sameLots.forEach(x=>{ x.recalled=true; x.recallReason=reason; x.recallRef=ref; x.recallBy=by; x.recallDate=date; });
     DB.recalls.push({id:uid(),ts:nowTS(),code:l.code,name:it?it.name:l.code,lot:l.lot||"",reason,ref,by,date,heldQty,dispatchedQty:dispTotal});
     DB.txns.push({id:uid(),ts:nowTS(),type:"adjust",code:l.code,lot:l.lot,qty:heldQty,date,party:t("recall_party"),lab:l.lab,note:t("recall_txn_note",{reason})+(ref?(" ["+ref+"]"):""),user:curUser()});
-    save(); closeModal(); toast(t("ok_recalled"),"err"); renderInv();
+    save(); closeModal(); toast(t("ok_recalled"),"err"); refreshList();
   };
 }
 
@@ -2510,7 +2521,7 @@ function exportCSV(kind){
   }else if(kind==="log"){
     name=t("fn_log"); rows.push([t("th_date"),t("th_type"),t("th_code"),t("th_name"),t("th_lot"),t("th_qty"),t("th_lab"),t("th_party"),t("col_inspection"),t("th_user"),t("th_notes")]);
     const tt={in:t("f_in"),out:t("f_out"),adjust:t("f_adjust"),dispose:t("f_dispose")};
-    DB.txns.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(x=>{const it=DB.items.find(i=>i.code===x.code);rows.push([x.date,tt[x.type]||x.type,x.code,it?it.name:"",x.lot||"",(txnSign(x)==="−"?"-":"+")+x.qty,labelOf(labs(),x.lab),x.party||"",x.inspection?labelOf(INSPECT,x.inspection):"",x.user||"",x.note||""]);});
+    DB.txns.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(x=>{const it=DB.items.find(i=>i.code===x.code);rows.push([x.date,tt[x.type]||x.type,x.code,it?it.name:"",x.lot||"",(txnSign(x)==="−"?"-":txnSign(x))+x.qty,labelOf(labs(),x.lab),x.party||"",x.inspection?labelOf(INSPECT,x.inspection):"",x.user||"",x.note||""]);});
   }else if(kind==="expiry"){
     name=t("fn_expiry"); rows.push([t("th_name"),t("th_code"),t("th_lot"),t("th_exp"),t("th_remaining"),t("days_left"),t("th_lab"),t("col_inspection"),t("th_status")]);
     DB.lots.filter(l=>l.qtyRemaining>0).sort((a,b)=>(a.expiry||"9999").localeCompare(b.expiry||"9999")).forEach(l=>{const it=DB.items.find(i=>i.code===l.code);const st=lotStatus(l);rows.push([it?it.name:"",l.code,l.lot||"",l.expiry||"",l.qtyRemaining,l.expiry?daysTo(l.expiry):"",labelOf(labs(),l.lab),l.inspection?labelOf(INSPECT,l.inspection):"",lotStatusText(st)]);});
@@ -2539,7 +2550,7 @@ function exportCSV(kind){
     (DB.recalls||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(r=>rows.push([r.date,r.name||r.code,r.code,r.lot||"",r.reason||"",r.ref||"",r.by||"",r.heldQty,r.dispatchedQty]));
   }
   if(rows.length<=1)return toast(t("no_export_data"),"err");
-  const csv="\uFEFF"+rows.map(r=>r.map(c=>{c=String(c==null?"":c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(",")).join("\r\n");
+  const csv="\uFEFF"+rows.map(r=>r.map(c=>{c=String(c==null?"":c); if(/^[=+\-@\t\r]/.test(c)&&!/^[+-]?\d+(\.\d+)?$/.test(c)) c="'"+c; /* منع تنفيذ الصيغ في Excel */ return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(",")).join("\r\n");
   download(new Blob([csv],{type:"text/csv;charset=utf-8"}),`${name}_${todayISO()}.csv`);
   toast(t("ok_exported"),"ok");
 }
@@ -2662,6 +2673,10 @@ function rerender(){ if($("app").style.display!=="block")return;
   if(busyEditing()){ if(!pendingRefresh){ pendingRefresh=true; toast(t("sync_new_data")); } return; }
   pendingRefresh=false; go(location.hash.replace("#","")||"dashboard",false); }
 function adoptRemote(data){ applyingRemote=true; try{ uxMarkSynced(); DB=normalize(data); localStorage.setItem(KEY,JSON.stringify(DB)); refreshUser(); rerender(); }finally{ applyingRemote=false; } }
+/* الحجم كما يحسبه Firestore (بايت UTF-8: الحرف العربي بايتان) — الحد 1,048,576 */
+const utf8=new TextEncoder();
+function fsSize(v){ if(v==null||typeof v==="boolean")return 1; if(typeof v==="number")return 8; if(typeof v==="string")return utf8.encode(v).length+1;
+  if(Array.isArray(v))return v.reduce((s,x)=>s+fsSize(x),0); return Object.keys(v).reduce((s,k)=>s+utf8.encode(k).length+1+fsSize(v[k]),0); }
 async function pushNow(){
   if(!fbDoc||!syncReady||pushing)return; pushing=true; clearTimeout(retryTimer);
   const editsAtStart=localEdits, snap=clone(DB); let wrote=null, merged=false;
@@ -2671,8 +2686,8 @@ async function pushNow(){
       const s=await tx.get(fbDoc); const d=s.exists?s.data():null;
       let data=snap; merged=false;
       if(d&&d.data&&d.updatedAt!==syncStamp){ data=mergeDB(syncBase,snap,d.data); merged=true; }
-      const sz=JSON.stringify(data).length;
-      if(sz>1000000) throw new Error("too_big");
+      const sz=fsSize(data);
+      if(sz>1045000) throw new Error("too_big");
       if(sz>850000&&!sizeWarned){ sizeWarned=true; setTimeout(()=>toast(t("sync_too_big"),"err"),0); }
       const stamp=Date.now();
       tx.set(fbDoc,{data,updatedAt:stamp,by:curUser()});
@@ -2713,7 +2728,7 @@ async function startSync(){
     fbUnsub=fbDoc.onSnapshot(s=>{ if(s.metadata.hasPendingWrites)return; const d=s.data(); if(!d||!d.data)return;
         onRemote(d); },
       e=>{ console.error("snap",e); setSyncStatus("error"); });
-    setSyncStatus("live");
+    if(!isDirty()) setSyncStatus("live"); /* فشل الرفع يبقى ظاهراً */
   }catch(e){ console.error("sync",e); setSyncStatus(navigator.onLine===false?"offline":"error");
     clearTimeout(retryTimer); retryTimer=setTimeout(()=>{ if(!syncReady&&getSyncCfg()) startSync(); },30000); }
 }
@@ -2765,8 +2780,8 @@ const GUIDE=[
   ar:{t:"التقارير والتصدير",s:["الاستيراد: التواريخ المقبولة YYYY-MM-DD أو DD/MM/YYYY أو تاريخ Excel؛ الصفوف الناقصة أو بتاريخ غير صالح أو منتهية تُعرض مع السبب ولا تُستورد؛ يُنبَّه إذا استُورد الملف نفسه سابقاً؛ ملفات CSV العربية بترميز Windows تُقرأ تلقائياً.","افتح «التقارير» لرؤية التشغيلات المنتهية/القريبة والأكثر استهلاكاً، وتقرير الفترة وتقرير الموظفين.","صدّر أي تقرير بصيغة Excel/CSV: المخزون، الحركات، الانتهاء، الاستهلاك، استهلاك المختبرات، الإتلاف، الاستدعاء، الفترة، الموظفين.","استخدم «طباعة الصفحة» لطباعة تقرير جاهز."]},
   en:{t:"Reports & export",s:["Import: accepted dates are YYYY-MM-DD, DD/MM/YYYY or an Excel date; rows that are incomplete, have an invalid date or are expired are listed with the reason and skipped; you are warned if the same file was imported before; Arabic CSV files saved with Windows encoding are read automatically.","Open “Reports” to see expired/near-expiry lots, most-consumed items, plus the period and employee reports.","Export any report as Excel/CSV: inventory, movements, expiry, consumption, lab usage, disposal, recall, period, employees.","Use “Print page” to print a ready report."]}},
  {ic:svgIcon("settings",22),cls:"g-orange",
-  ar:{t:"الإعدادات والمزامنة بين الأجهزة",s:["المزامنة آمنة من التعارض: إذا حفظ جهازان في الوقت نفسه تُدمج التغييرات (والكميات تُجمع كفروق) بدل أن يمسح أحدهما الآخر. دون اتصال تُحفظ التغييرات محلياً وتُرفع تلقائياً عند عودة الاتصال، ولا يرفع جهاز جديد شيئاً قبل قراءة بيانات السحابة. إذا وصلت تحديثات وأنت تكتب نموذجاً فلن يُمسح ما كتبته.","المدير العام فقط: النسخ الاحتياطي والاستعادة والمسح والتصفير (تُنزَّل نسخة احتياطية تلقائياً قبل كل منها)، وإدارة إعدادات المزامنة، و«سجل التدقيق» الذي يسجل الدخول وتغييرات المستخدمين والصلاحيات والإعدادات وحذف الأصناف والتشغيلات.","من «الإعدادات» غيّر كلمة مرورك وأيام التنبيه قبل الانتهاء، وأضف مختبرات خاصة تظهر في الاستقبال والصرف.","أضف «الموردين المعتمدين» (اسم/تواصل/تسجيل SFDA/الحالة) — وتظهر في حقل المورّد بصفحة الاستقبال.","للمدير: النسخ الاحتياطي والاستعادة، و«تصفير المخزون» (يحتفظ بالأصناف والقوائم ويصفّر الكميات، مع تنزيل نسخة احتياطية أولاً).","لتفعيل المزامنة بين الأجهزة: أنشئ مشروع Firebase وفعّل Firestore، والصق إعداد firebaseConfig مع معرّف مساحة موحّد على كل الأجهزة."]},
-  en:{t:"Settings & multi-device sync",s:["Sync is conflict-safe: if two devices save at the same time their changes are merged (quantities combined as differences) instead of one overwriting the other. Offline changes are kept locally and uploaded when back online, and a new device uploads nothing before reading the cloud data. Updates that arrive while you are filling a form will not erase it.","Super admin only: backup, restore, wipe and zero stock (an automatic backup is downloaded before each), sync settings, and the “Audit log” recording sign-ins, user/permission/settings changes and item/lot deletions.","In “Settings” change your password and alert days, and add custom labs shown in receive/release.","Add “Approved suppliers” (name/contact/SFDA reg/status) — they appear in the supplier field on Receiving.","For admins: backup & restore, and “Zero inventory” (keeps items and lists, resets quantities, downloading a backup first).","To enable multi-device sync: create a Firebase project, enable Firestore, and paste the firebaseConfig with one shared Workspace ID on every device."]}},
+  ar:{t:"الإعدادات والمزامنة بين الأجهزة",s:["المزامنة آمنة من التعارض: إذا حفظ جهازان في الوقت نفسه تُدمج التغييرات (والكميات تُجمع كفروق) بدل أن يمسح أحدهما الآخر. دون اتصال تُحفظ التغييرات محلياً وتُرفع تلقائياً عند عودة الاتصال، ولا يرفع جهاز جديد شيئاً قبل قراءة بيانات السحابة. إذا وصلت تحديثات وأنت تكتب نموذجاً فلن يُمسح ما كتبته، وإذا حُذف السجل المفتوح أو تغيّرت حالته من جهاز آخر يظهر تنبيه ولا يُحفظ شيء.","أول دخول من جهاز جديد يحتاج اتصالاً بالإنترنت: لا يمكن تسجيل الدخول قبل استلام بيانات النظام، وبعدها يعمل الجهاز دون اتصال.","المدير العام فقط: النسخ الاحتياطي والاستعادة والمسح والتصفير (تُنزَّل نسخة احتياطية تلقائياً قبل كل منها)، وإدارة إعدادات المزامنة، و«سجل التدقيق» الذي يسجل الدخول وتغييرات المستخدمين والصلاحيات والإعدادات وحذف الأصناف والتشغيلات.","من «الإعدادات» غيّر كلمة مرورك وأيام التنبيه قبل الانتهاء، وأضف مختبرات خاصة تظهر في الاستقبال والصرف.","أضف «الموردين المعتمدين» (اسم/تواصل/تسجيل SFDA/الحالة) — وتظهر في حقل المورّد بصفحة الاستقبال.","للمدير: النسخ الاحتياطي والاستعادة، و«تصفير المخزون» (يحتفظ بالأصناف والقوائم ويصفّر الكميات، مع تنزيل نسخة احتياطية أولاً).","لتفعيل المزامنة بين الأجهزة: أنشئ مشروع Firebase وفعّل Firestore، والصق إعداد firebaseConfig مع معرّف مساحة موحّد على كل الأجهزة."]},
+  en:{t:"Settings & multi-device sync",s:["Sync is conflict-safe: if two devices save at the same time their changes are merged (quantities combined as differences) instead of one overwriting the other. Offline changes are kept locally and uploaded when back online, and a new device uploads nothing before reading the cloud data. Updates that arrive while you are filling a form will not erase it; if the open record was deleted or its status changed on another device you are alerted and nothing is saved.","The first sign-in on a new device needs an internet connection: you cannot sign in before the system data is received. After that the device works offline.","Super admin only: backup, restore, wipe and zero stock (an automatic backup is downloaded before each), sync settings, and the “Audit log” recording sign-ins, user/permission/settings changes and item/lot deletions.","In “Settings” change your password and alert days, and add custom labs shown in receive/release.","Add “Approved suppliers” (name/contact/SFDA reg/status) — they appear in the supplier field on Receiving.","For admins: backup & restore, and “Zero inventory” (keeps items and lists, resets quantities, downloading a backup first).","To enable multi-device sync: create a Firebase project, enable Firestore, and paste the firebaseConfig with one shared Workspace ID on every device."]}},
  {ic:svgIcon("users",22),cls:"g-pink",
   ar:{t:"إدارة المستخدمين (للمدير العام)",s:["من «إدارة المستخدمين» (تظهر للمدير العام فقط) أضف حساباً جديداً باسم مستخدم وكلمة مرور وصلاحية.","عند الإضافة، اختر من قائمة الصفحات (لوحة التحكم، استقبال المحاليل، المخزون، حركة المخزون، إعادة الطلب...) الصفحات التي يُسمح لهذا الحساب برؤيتها فقط.","الحساب الأساسي للنظام هو «مدير عام» بصلاحية كاملة على كل الصفحات وإدارة المستخدمين، ولا يمكن تقييده أو حذفه.","لأي حساب «مستخدم» أو «مدير» يمكن للمدير العام لاحقاً تعديل الصفحات المتاحة له بزر 🛡️، أو تغيير اسمه (✏️) أو كلمة مروره (🔑) أو حذفه — واسم المستخدم يجب أن يكون فريداً.","لإيقاف حساب مؤقتاً دون حذفه اضغط ⛔ «تعطيل الحساب» وأكّد: تظهر حالته «معطّل» في عمود الحالة ولا يستطيع تسجيل الدخول (ويُسجَّل خروجه فوراً إن كان متصلاً)، وتبقى حركاته وسجله محفوظة. لإعادته اضغط ✅ «تفعيل الحساب». لا يمكن تعطيل المدير العام أو حسابك الحالي."]},
   en:{t:"User management (super admin)",s:["In “User management” (visible to the super admin only) add a new account with a username, password, and role.","When adding an account, choose from the page list (Dashboard, Receive solutions, Inventory, Stock movement, Reorder…) which pages that account is allowed to see.","The system's primary account is “Super Admin”, with full access to every page and to user management — it can't be restricted or deleted.","For any “User” or “Admin” account, the super admin can later edit its available pages (🛡️ button), rename it (✏️), change its password (🔑), or delete it — usernames must stay unique.","To suspend an account without deleting it, press ⛔ “Disable account” and confirm: its status shows “Disabled”, it can't sign in (and is signed out right away if online), and its history is kept. Press ✅ “Enable account” to restore it. The super admin and your own account can't be disabled."]}},
