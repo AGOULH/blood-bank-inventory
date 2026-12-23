@@ -939,9 +939,41 @@ function dayAgg(c,i){const o={};dayKeys(c,i,c.daily).forEach(k=>{const d=c.daily
 function todayIdx(c){const s=new Date(c.startDate+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/86400000)+1;}
 function fmtDate(iso){const d=new Date(iso+"T00:00:00");return d.toLocaleDateString("ar-SA-u-nu-latn",{day:"numeric",month:"long",year:"numeric"});}
 
+/* وثائق الحملات في مجموعة عامة: تُنقّى عند القراءة قبل أن تصل لأي HTML (نفس نطاق «مرسل الواتساب» وبيانات المتبرعين) */
+const IMG_OK=v=>typeof v==="string"&&/^(data:image\/|https:\/\/)[^"'<>\s]*$/.test(v)?v:null;
+function cleanCamp(d){
+  d=d||{};const N=v=>Number.isFinite(+v)?+v:0,O=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{},A=v=>Array.isArray(v)?v:[];
+  const nums=o=>Object.fromEntries(Object.entries(O(o)).map(([k,v])=>[k,N(v)]));
+  const days=(o,f)=>Object.fromEntries(Object.entries(O(o)).filter(([k])=>/^d\d{8}$/.test(k)).map(([k,v])=>[k,f(v)]));
+  const c={...d,days:Math.min(366,Math.max(1,Math.floor(N(d.days))||1)),goal:N(d.goal),total:N(d.total),phraseIdx:Math.max(0,Math.floor(N(d.phraseIdx))),
+    startDate:/^\d{4}-\d{2}-\d{2}$/.test(d.startDate)?d.startDate:"",counts:nums(d.counts),daily:days(d.daily,nums)};
+  if(d.logos)c.logos=A(d.logos).map(IMG_OK);if(d.logo)c.logo=IMG_OK(d.logo);
+  if(d.sponsors)c.sponsors=A(d.sponsors).map(IMG_OK);
+  if(d.cert)c.cert={...O(d.cert),img:IMG_OK(d.cert.img),imgEn:IMG_OK(d.cert.imgEn)};
+  if(d.log)c.log=days(d.log,v=>A(v).map(o=>{o=O(o);return {...o,bt:String(o.bt||""),t:/^[\d:]+$/.test(o.t)?o.t:"",r:/^\w+$/.test(o.r)?o.r:""};}));
+  if(d.certNames)c.certNames=days(d.certNames,A);
+  if(d.scrCfg){ // مقاسات العناصر ومواضعها تُكتب في لوحة التخصيص — أرقام فقط، وغيرها يعود للافتراضي
+    const g=c.scrCfg={...O(d.scrCfg)},ok=v=>typeof v==="number"&&Number.isFinite(v);
+    const scale=o=>Object.fromEntries(Object.entries(O(o)).filter(([k,v])=>/^\w+$/.test(k)&&ok(v)));
+    const pos=o=>Object.fromEntries(Object.entries(O(o)).filter(([k,v])=>/^\w+$/.test(k)&&v&&ok(v.x)&&ok(v.y)).map(([k,v])=>[k,{x:v.x,y:v.y}]));
+    ["logoScale","logoScaleM"].forEach(k=>{if(g[k])g[k]=scale(g[k]);});["logoPos","logoPosM"].forEach(k=>{if(g[k])g[k]=pos(g[k]);});
+  }
+  return c;
+}
+/* صفوف الحملات من نتيجة استعلام، مع استبعاد أي معرّف غير سليم */
+const campRows=snap=>{const L=[];snap.forEach(d=>{if(/^[\w-]+$/.test(d.id))L.push({...cleanCamp(d.data()),id:d.id});});return L;};
+
 /* ================= Firebase ================= */
 let db=null,fbReady=null;
-function loadJS(u){return new Promise((ok,er)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=er;document.head.appendChild(s);});}
+/* بصمات المكتبات الخارجية: أي ملف مُعدَّل يرفض المتصفح تشغيله */
+const CDNJS="https://cdnjs.cloudflare.com/ajax/libs/",LIB_SRI={
+  "qrcodejs/1.0.0/qrcode.min.js":"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==",
+  "pdf.js/3.11.174/pdf.min.js":"sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==",
+  "jspdf/2.5.1/jspdf.umd.min.js":"sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==",
+  "xlsx/0.18.5/xlsx.full.min.js":"sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==",
+  "html2canvas/1.4.1/html2canvas.min.js":"sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="};
+function loadJS(u){return new Promise((ok,er)=>{const s=document.createElement("script"),h=u.startsWith(CDNJS)&&LIB_SRI[u.slice(CDNJS.length)];
+  if(h){s.integrity=h;s.crossOrigin="anonymous";}s.src=u;s.onload=ok;s.onerror=er;document.head.appendChild(s);});}
 function ensureFB(){
   if(fbReady)return fbReady;
   fbReady=(async()=>{
@@ -955,6 +987,7 @@ function ensureFB(){
     const dot=$("#sync-dot"); if(dot)dot.classList.add("on");
     return db;
   })();
+  fbReady.catch(()=>{fbReady=null;}); // فشل التحميل لا يُحفظ — المحاولة التالية تبدأ من جديد
   return fbReady;
 }
 const inc=n=>firebase.firestore.FieldValue.increment(n);
@@ -1004,16 +1037,16 @@ function phraseFor(c,lang){const p=phrases(lang);const seq=(((c&&c.phraseIdx)||0
 
 /* ================= QR ================= */
 let qrReady=null;
-function ensureQR(){qrReady=qrReady||loadJS("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");return qrReady;}
+function ensureQR(){qrReady=qrReady||loadJS("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");qrReady.catch(()=>{qrReady=null;});return qrReady;}
 async function drawQR(el,text,size){await ensureQR();el.innerHTML="";new QRCode(el,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M});}
 
 /* ================= التوجيه ================= */
-let unsub=null,timers=[];
-function clearPage(){if(unsub){try{unsub();}catch(e){}unsub=null;}timers.forEach(clearInterval);timers=[];waStop();}
+let unsub=null,timers=[],navId=0; // navId: يلغي إكمال صفحة غادرها المستخدم أثناء التحميل
+function clearPage(){navId++;window._rows=null;window._srows=null;if(unsub){try{unsub();}catch(e){}unsub=null;}timers.forEach(clearInterval);timers=[];waStop();}
 function baseURL(){return location.origin+location.pathname;}
 function route(){
   clearPage();
-  const mb=$("#modal-bg");if(mb)mb.classList.remove("open");
+  closeModal(); // لا مجرد إخفاء: يعيد تفعيل #view (inert) وإلا تجمّدت الصفحة عند الرجوع والنافذة مفتوحة
   document.documentElement.style.overflow="";document.body.style.overflow=""; // شاشة العرض تعيد تفعيله لمنع أي تمرير
   const vEl=$("#view");if(vEl)vEl.classList.remove("fit-view"); // يعود fitScreen() ليضيفه فقط داخل صفحة الشاشة نفسها
   document.documentElement.lang="ar"; // شاشة العرض تضبطها بنفسها حسب scrLang
@@ -1046,6 +1079,7 @@ function shell(inner,active){
 
 /* ================= صفحة الإدارة ================= */
 async function renderAdmin(){
+  const nv=navId;
   $("#view").innerHTML=shell(`
     <div class="page-head"><div><h2>إدارة الحملات</h2><p>أنشئ حملة جديدة، شارك الباركود، وتابع النتائج مباشرة</p></div></div>
     <div class="grid kpis">
@@ -1101,22 +1135,22 @@ async function renderAdmin(){
     </div>`,"admin");
   $("#f-start").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   timeOptions($("#f-time-from"),16);timeOptions($("#f-time-to"),22);
-  logoData=[null,null,null,null];sponsorData=[null,null,null,null,null,null];certData=null;
+  logoData=[null,null,null,null];sponsorData=[null,null,null,null,null,null];certData=null;certDataEn=null;certNX=.5;certNY=.55;
   [1,2,3,4].forEach(i=>$("#f-logo"+i).addEventListener("change",e=>onLogoPick(e,i-1)));
   [1,2,3,4,5,6].forEach(i=>$("#f-sp"+i).addEventListener("change",e=>onSponsorPick(e,i-1)));
   $("#f-cert").addEventListener("change",e=>onCertPick(e,"ar"));
   $("#f-cert-en").addEventListener("change",e=>onCertPick(e,"en"));
   try{
-    await ensureFB();
+    await ensureFB();if(nv!==navId)return;
     db.doc(META_DOC).get().then(s=>{const d=s.data()||{};
       $("#dl-names").innerHTML=(d.names||[]).map(n=>`<option value="${esc(n)}">`).join("");
       $("#dl-cities").innerHTML=(d.cities||[]).map(n=>`<option value="${esc(n)}">`).join("");
     }).catch(()=>{});
     unsub=cQuery().onSnapshot(snap=>{
-      const rows=[];snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+      const rows=campRows(snap);
       renderList(sortRows(rows));
     },err=>{console.error("Firestore error:",err.code);$("#list-box").innerHTML=`<div class="empty">${NET_ERR}</div>`;});
-  }catch(e){$("#list-box").innerHTML=`<div class="empty">${NET_ERR}</div>`;}
+  }catch(e){if(nv===navId)$("#list-box").innerHTML=`<div class="empty">${NET_ERR}</div>`;}
 }
 function timeOptions(sel,defH){
   const out=[];
@@ -1186,7 +1220,7 @@ async function certFileToImage(f){
   if(f.type==="application/pdf"){
     await loadJS("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
     pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
     const page=await pdf.getPage(1);
     const vp0=page.getViewport({scale:1}),scale=1600/vp0.width,vp=page.getViewport({scale});
     cv=document.createElement("canvas");cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
@@ -1286,7 +1320,7 @@ function renderList(rows){
       <td style="text-align:center"><span style="direction:ltr;unicode-bidi:isolate"><b>${r.total||0}</b> / ${r.goal}</span> <span class="tag ${pct>=100?"ok":pct>=50?"info":"mut"}">${pct}%</span></td>
       <td>${r.status==="active"?`<span class="tag ok">نشطة</span>`:`<span class="tag mut">مؤرشفة</span>`}</td>
       <td><div class="row-actions">
-        <button class="btn sm soft" onclick="showLinks('${r.id}','${esc(r.name).replace(/'/g,"\\'")}')">🔗 الروابط والباركود</button>
+        <button class="btn sm soft" onclick="showLinks('${r.id}')">🔗 الروابط والباركود</button>
         <button class="btn sm ghost" onclick="location.hash='#/s/${r.id}/edit'">🛠️ تخصيص الشاشة</button>
         <button class="btn sm ghost" onclick="showEdit('${r.id}')">✏️ تعديل</button>
         <button class="btn sm ghost" onclick="showRepublish('${r.id}')">🔁 إعادة نشر</button>
@@ -1305,10 +1339,10 @@ function renderList(rows){
 }
 async function archiveCampaign(id){
   if(!confirm("أرشفة الحملة؟ ستتوقف عن استقبال التسجيل وتنتقل للإحصائيات."))return;
-  await cDoc(id).update({status:"archived",archivedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  toast("تمت الأرشفة ✓");
+  try{await cDoc(id).update({status:"archived",archivedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("تمت الأرشفة ✓");}
+  catch(e){toast(friendlyErr(e),"err");}
 }
-async function unarchiveCampaign(id){await cDoc(id).update({status:"active"});toast("أعيد تفعيل الحملة ✓");}
+async function unarchiveCampaign(id){try{await cDoc(id).update({status:"active"});toast("أعيد تفعيل الحملة ✓");}catch(e){toast(friendlyErr(e),"err");}}
 function deleteCampaign(id){
   const r=(window._rows||window._srows||[]).find(x=>x.id===id);
   const box=$("#modal-box");box.style.maxWidth="440px";
@@ -1322,9 +1356,10 @@ function deleteCampaign(id){
 }
 async function _deleteCampaignConfirmed(id){
   closeModal();
-  await cDoc(id).delete();toast("حُذفت الحملة");
+  try{await cDoc(id).delete();toast("حُذفت الحملة");}catch(e){toast(friendlyErr(e),"err");}
 }
 async function showLinks(id,name){
+  name=name??((window._rows||[]).find(x=>x.id===id)||{}).name??"";
   const dURL=baseURL()+"#/d/"+id, sURL=baseURL()+"#/s/"+id;
   $("#modal-box").style.maxWidth="440px";
   $("#modal-box").innerHTML=`<h3>${esc(name)}</h3>
@@ -1543,7 +1578,7 @@ async function doRepublish(id){
     toast("أُعيد نشر الحملة ✓");
     showLinks(id2,name);
   }catch(e){toast(friendlyErr(e),"err");}
-  $("#rp-save").disabled=false;
+  const rb=$("#rp-save");if(rb)rb.disabled=false; // بعد النجاح تحلّ نافذة الروابط محل النموذج
 }
 
 /* ===== تنزيل الشعارات المحفوظة في حملة سابقة كملفات PNG (للاستخدام خارج التطبيق أو رفعها لحملة أخرى) ===== */
@@ -1573,12 +1608,13 @@ function downloadCampaignLogos(id){
 /* ================= صفحة المتبرع ================= */
 async function renderDonor(id){
   $("#view").innerHTML=`<div class="donor-wrap"><div class="donor-card" id="d-card"><div class="empty">جارِ التحميل…</div></div></div>`;
-  let camp=null;
-  try{await ensureFB();}catch(e){$("#d-card").innerHTML=`<div class="empty">${NET_ERR}</div>`;return;}
+  let camp=null,drawn=null;const nv=navId;
+  try{await ensureFB();if(nv!==navId)return;}catch(e){if(nv===navId)$("#d-card").innerHTML=`<div class="empty">${NET_ERR}</div>`;return;}
   unsub=cDoc(id).onSnapshot(s=>{
     if(!s.exists){$("#d-card").innerHTML=`<div class="empty">الحملة غير موجودة</div>`;return;}
-    const first=!camp;camp=s.data();curCamp=camp;curCampId=id;
-    if(first)drawDonorForm(id,camp);
+    camp=cleanCamp(s.data());curCamp=camp;curCampId=id;
+    /* أُرشفت/أُعيد تفعيلها والصفحة مفتوحة: يتبدّل النموذج — دون المساس بشاشة الشكر والشهادة */
+    if(drawn===null||(drawn!==camp.status&&($("#d-go")||drawn!=="active"))){drawn=camp.status;drawDonorForm(id,camp);}
     else{const el=$("#d-live");if(el)el.textContent=camp.total||0;}
   },()=>{$("#d-card").innerHTML=`<div class="empty">${NET_ERR}</div>`;});
 }
@@ -1626,8 +1662,10 @@ function drawDonorForm(id,c){
 function pickBT(k){selBT=k;BT.forEach(b=>{const sel=b.k===k;const el=$("#bt-"+b.k);el.classList.toggle("sel",sel);el.setAttribute("aria-checked",sel?"true":"false");});$("#d-go").disabled=false;}
 async function registerDonation(id){
   if(!selBT)return;
+  if(curCamp&&curCamp.status!=="active")return toast("انتهت هذه الحملة — لم يعد التسجيل متاحاً","err");
   const guard="dc_done_"+id+"_"+dkey(new Date());
-  if(localStorage.getItem(guard)){
+  let seen=null;try{seen=localStorage.getItem(guard);}catch(e){}
+  if(seen){
     const go=await confirmDialog("سبق التسجيل من هذا الجهاز اليوم — تسجيل متبرع آخر؟","تسجيل متبرع آخر");
     if(!go)return;
   }
@@ -1638,8 +1676,9 @@ async function registerDonation(id){
   u["log."+dk]=firebase.firestore.FieldValue.arrayUnion({bt:(BT.find(b=>b.k===selBT)||{}).l||"",t:new Date().toTimeString().slice(0,8),r:Math.random().toString(36).slice(2,6)});
   try{
     const w=cDoc(id).update(u);
+    w.catch(e=>toast(friendlyErr(e),"err")); // رفض متأخر بعد المهلة لا يمر بصمت
     await Promise.race([w,new Promise(r=>setTimeout(r,4000))]); // لا نحجز المتبرع إذا كانت الشبكة بطيئة — الكتابة تُزامن لاحقاً
-    localStorage.setItem(guard,"1");
+    try{localStorage.setItem(guard,"1");}catch(e){} // امتلاء التخزين لا يجعل تسجيلاً ناجحاً يبدو فاشلاً فيتكرر
     const lbl=(BT.find(b=>b.k===selBT)||{}).l||"";
     const certBlock=(curCamp&&curCamp.cert)?`
       <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px;text-align:start">
@@ -2058,15 +2097,25 @@ function toggleScrLang(){
   document.documentElement.lang=scrLang; // يطابق لغة النطق التي يستخدمها قارئ الشاشة مع اللغة المعروضة فعلياً
   if(window._scrC&&window._scrId){drawScreen(window._scrId,window._scrC);updateScreen(window._scrC,window._scrC.total||0);}
 }
+/* نسخة الشاشة للعمل دون اتصال — عند امتلاء التخزين تُحذف نسخ الحملات الأخرى ولا تتوقف الشاشة */
+function cacheCamp(key,c){
+  const v=JSON.stringify(c);
+  try{localStorage.setItem(key,v);}catch(e){
+    try{Object.keys(localStorage).filter(k=>k.startsWith("dc_cache_")&&k!==key).forEach(k=>localStorage.removeItem(k));localStorage.setItem(key,v);}catch(e2){}
+  }
+}
+const scrSig=c=>JSON.stringify([c.name,c.city,c.org,c.goal,c.times,c.timeFrom,c.timeTo,c.logos,c.logo,c.logoNames,c.sponsors,c.sponsorNames]);
 async function renderScreen(id,edit){
+  const nv=navId;
   window._scrId=id;
   window._scrEdit=!!edit;
   $("#view").innerHTML=`<div class="screen" id="scr"><div class="center-load" style="min-height:80vh;color:#fff">جارِ التحميل…</div></div><div id="scr-tools-host"></div>`;
   const cacheKey="dc_cache_"+id;
-  let built=false,lastTotal=null;
+  let built=false,lastTotal=null,sig="";
   const build=c=>{
-    window._scrC=c;
-    localStorage.setItem(cacheKey,JSON.stringify(c));
+    c=cleanCamp(c);window._scrC=c;
+    cacheCamp(cacheKey,c);
+    const sg=scrSig(c),changed=built&&sg!==sig;sig=sg;
     if(!built){
       // شكل الشاشة يُقرأ دائماً من الحملة نفسها لا من الجهاز: الشكل المحفوظ معها (إن وُجد) وإلا الافتراضي —
       // بلا هذا، معاينة هوية في حملة دون حفظها كانت تتسرّب لتظهر كأنها "الأصلية" في حملة أخرى لم تُحفظ لها هوية بعد
@@ -2091,7 +2140,7 @@ async function renderScreen(id,edit){
       }
       _scrWasMobile=isMobileScr();
       drawScreen(id,c);built=true;
-    }
+    }else if(changed)drawScreen(id,c); // عُدّلت الحملة (الهدف/الاسم/الشعارات…) — تظهر فوراً دون إعادة تحميل
     updateScreen(c,lastTotal);
     fitScreen(); // بعد اكتمال المحتوى (رقائق الأيام...) حتى يقيس الارتفاع الفعلي النهائي لا قبل اكتماله
     tickClock();
@@ -2099,11 +2148,12 @@ async function renderScreen(id,edit){
     lastTotal=c.total||0;
   };
   try{
-    await ensureFB();
-    unsub=cDoc(id).onSnapshot(s=>{if(s.exists)build(s.data());},()=>{
+    await ensureFB();if(nv!==navId)return;
+    unsub=cDoc(id).onSnapshot(s=>{if(s.exists)build(s.data());else if(!built)$("#scr").innerHTML=`<div class="center-load" style="color:#fff">الحملة غير موجودة</div>`;},()=>{
       const cached=localStorage.getItem(cacheKey);if(cached&&!built)build(JSON.parse(cached));
     });
   }catch(e){
+    if(nv!==navId)return;
     const cached=localStorage.getItem(cacheKey);
     if(cached)build(JSON.parse(cached));
     else $("#scr").innerHTML=`<div class="center-load" style="color:#fff">${NET_ERR}</div>`;
@@ -2133,7 +2183,7 @@ function tickClock(){
   const now=new Date();
   const start=new Date(now);start.setHours(tF.h,tF.m,0,0);
   const end=new Date(now);end.setHours(tT.h,tT.m,0,0);
-  if(end<=start)end.setDate(end.getDate()+1);
+  if(end<=start){if(now<=end)start.setDate(start.getDate()-1);else end.setDate(end.getDate()+1);} // حملة تمتد بعد منتصف الليل
   let remain,pct;
   if(now<start){remain=0;pct=100;}
   else if(now>end){remain=0;pct=0;}
@@ -2363,6 +2413,7 @@ function celebrate(n){
 
 /* ================= الأرشيف والإحصائيات ================= */
 async function renderStats(){
+  const nv=navId;
   $("#view").innerHTML=shell(`
     <div class="page-head"><div><h2>الأرشيف والإحصائيات</h2><p>نتائج كل الحملات مجمّعة بالسنة وقابلة للتصفية بالاسم</p></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -2372,16 +2423,16 @@ async function renderStats(){
     </div>
     <div id="st-box"><div class="empty">جارِ التحميل…</div></div>`,"stats");
   try{
-    await ensureFB();
+    await ensureFB();if(nv!==navId)return;
     unsub=cQuery().onSnapshot(snap=>{
-      const rows=[];snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+      const rows=campRows(snap);
       window._srows=sortRows(rows);
       const names=[...new Set(rows.map(r=>r.name))];
       const sel=$("#st-name"),cur=sel.value;
       sel.innerHTML=`<option value="">كل الحملات</option>`+names.map(n=>`<option ${n===cur?"selected":""}>${esc(n)}</option>`).join("");
       drawStats();
     },()=>{$("#st-box").innerHTML=`<div class="empty">${NET_ERR}</div>`;});
-  }catch(e){$("#st-box").innerHTML=`<div class="empty">${NET_ERR}</div>`;}
+  }catch(e){if(nv===navId)$("#st-box").innerHTML=`<div class="empty">${NET_ERR}</div>`;}
 }
 function drawStats(){
   let rows=window._srows||[];
@@ -3045,7 +3096,7 @@ function waSub(){
     const t={};s.forEach(d=>t[d.id]=d.data());WA.tplOv=t;WA.loaded.t=true;waRefresh("tpl");
   },err));
   WA.unsubs.push(db.collection("wa_sends").onSnapshot(s=>{
-    const r={};s.forEach(d=>r[d.id]={id:d.id,...d.data()});WA.runs=r;WA.runId=waPickRun();WA.loaded.r=true;waRefresh();
+    const r={};s.forEach(d=>r[d.id]={...d.data(),id:d.id});WA.runs=r;WA.runId=waPickRun();WA.loaded.r=true;waRefresh();
   },err));
   WA.unsubs.push(waSetRef().onSnapshot(s=>{
     WA.set={...WA_SET_DEF,...(s.exists?s.data():{})};WA.runId=waPickRun();waRefresh();
@@ -3527,7 +3578,7 @@ function waTabRuns(){
 async function waLoadDC(){
   const sel=$("#wa-run-dc");if(!sel)return;
   try{
-    if(!WA.dc){const s=await cQuery().get();WA.dc=sortRows(s.docs.map(d=>({id:d.id,...d.data()})));}
+    if(!WA.dc){const s=await cQuery().get();WA.dc=sortRows(campRows(s));}
     const s2=$("#wa-run-dc");if(!s2)return;
     s2.innerHTML=`<option value="">— بدون —</option>`+WA.dc.map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(c.city||"")}${c.startDate?" — "+fmtDate(c.startDate):""}</option>`).join("");
   }catch(e){}
@@ -3782,7 +3833,7 @@ async function waSend(p,kind){
   waOpened(run,p,kind);
 }
 function waOpened(run,p,kind){
-  WA.pend={p,kind};
+  WA.pend={p,kind,run:run.id};
   const e=(run.st||{})[p]||{},ref=db.collection("wa_sends").doc(run.id);
   const upd=kind==="cert"?[waFP("st",p,"cs"),"opened"]
     :[waFP("st",p,"s"),e.s==="sent"?"sent":"opened",waFP("st",p,"t"),Date.now(),waFP("st",p,"tpl"),WA.tplId];
@@ -3798,8 +3849,8 @@ function waReopen(){
 }
 /* النتيجة: sent (بتأكيد المستخدم فقط) | failed | invalid (ليس على واتساب) | later (تبقى «تم الفتح») */
 function waConfirm(res){
-  const pd=WA.pend,r=waRun();if(!pd||!r)return;
-  const p=pd.p,ref=db.collection("wa_sends").doc(r.id),now=Date.now();
+  const pd=WA.pend;if(!pd)return;
+  const p=pd.p,ref=db.collection("wa_sends").doc(pd.run),now=Date.now();
   let w;
   if(res==="later")w=null;
   else if(pd.kind==="cert")w=ref.update(waFP("st",p,"cs"),res);
